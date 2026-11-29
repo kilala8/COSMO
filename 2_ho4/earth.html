@@ -9,7 +9,6 @@
   <meta property="og:site_name" content="KILALA no ZONE">
   <meta property="og:title" content="地球｜星がたり">
   <meta property="og:description" content="私たちのお母さん">
-  <meta property="og:url" content="https://kilala8.github.io/COSMO/2_ho4/earth.html">
   <meta property="og:image" content="https://kilala8.github.io/COSMO/2_ho4/0_file/0_card/card_earth.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1874,7 +1873,8 @@ document.addEventListener("click", (event) => {
 "use strict";
 
 (() => {
-  const currentUrl = window.location.href.split(/[?#]/)[0].replace(/index\.html$/, "");
+  const SHARE_VER = "2";
+  const currentUrl = window.location.href.split(/[?#]/)[0].replace(/index\.html$/, "") + "?v=" + SHARE_VER;
   const shareText = document.title;
   const shareX = document.getElementById("share-x");
   const shareLine = document.getElementById("share-line");
