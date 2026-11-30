@@ -1081,6 +1081,7 @@ h1 {
 
 .big-frame {
   --tl-gap: 3px;
+  --pink-w: 3px;
   border: 1px solid #bfff5e;
   box-shadow:
     0 0 4px #bfff5e,
@@ -1098,9 +1099,9 @@ h1 {
 }
 
 .big-frame::before {
-  inset: calc(-2px - var(--tl-gap));
-  border: 1px solid #ff00aa;
-  border-radius: calc(25px + var(--tl-gap));
+  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #ff00aa;
+  border-radius: calc(24px + var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #ff00aa,
     0 0 12px 1px rgba(255, 0, 170, .5),
@@ -1110,9 +1111,9 @@ h1 {
 }
 
 .big-frame::after {
-  inset: calc(-3px - 2 * var(--tl-gap));
+  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
   border: 1px solid #05bdfa;
-  border-radius: calc(26px + 2 * var(--tl-gap));
+  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #05bdfa,
     0 0 12px 1px rgba(5, 189, 250, .5),

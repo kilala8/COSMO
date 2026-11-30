@@ -257,48 +257,6 @@ h1 {
   animation: title-boyon 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.marquee {
-  margin: 22px 0;
-  padding: 10px 0;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  will-change: transform;
-  animation: marqueeScroll 18s linear infinite;
-}
-
-.marquee-group {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  flex-shrink: 0;
-}
-
-.marquee-track img {
-  display: inline-block;
-  flex: none;
-  max-width: none;
-  width: auto;
-  height: 28px;
-  vertical-align: middle;
-  filter: drop-shadow(0 0 6px #ff6f0099);
-}
-
-.marquee-track img.flip {
-  transform: scaleX(-1);
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--marquee-shift, -50%)); }
-}
-
 .big-frame {
   --frame-x: 22px;
   --frame-y: 30px;
@@ -934,6 +892,7 @@ footer {
 
 .big-frame {
   --tl-gap: 3px;
+  --pink-w: 3px;
   border: 1px solid #bfff5e;
   box-shadow:
     0 0 4px #bfff5e,
@@ -951,9 +910,9 @@ footer {
 }
 
 .big-frame::before {
-  inset: calc(-2px - var(--tl-gap));
-  border: 1px solid #ff00aa;
-  border-radius: calc(25px + var(--tl-gap));
+  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #ff00aa;
+  border-radius: calc(24px + var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #ff00aa,
     0 0 12px 1px rgba(255, 0, 170, .5),
@@ -963,9 +922,9 @@ footer {
 }
 
 .big-frame::after {
-  inset: calc(-3px - 2 * var(--tl-gap));
+  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
   border: 1px solid #05bdfa;
-  border-radius: calc(26px + 2 * var(--tl-gap));
+  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #05bdfa,
     0 0 12px 1px rgba(5, 189, 250, .5),
@@ -1008,15 +967,16 @@ footer {
 
 .hero-banner {
   --bl-gap: var(--tl-gap, 3px);
-  --bl-h: calc(3px + 2 * var(--bl-gap));
+  --bl-pink: var(--pink-w, 3px);
+  --bl-h: calc(2px + 2 * var(--bl-gap) + var(--bl-pink));
   border-bottom: var(--bl-h) solid transparent;
   background:
     linear-gradient(to bottom,
       #05bdfa 0 1px,
       transparent 1px calc(1px + var(--bl-gap)),
-      #ff00aa calc(1px + var(--bl-gap)) calc(2px + var(--bl-gap)),
-      transparent calc(2px + var(--bl-gap)) calc(2px + 2 * var(--bl-gap)),
-      #bfff5e calc(2px + 2 * var(--bl-gap)) var(--bl-h))
+      #ff00aa calc(1px + var(--bl-gap)) calc(1px + var(--bl-gap) + var(--bl-pink)),
+      transparent calc(1px + var(--bl-gap) + var(--bl-pink)) calc(1px + 2 * var(--bl-gap) + var(--bl-pink)),
+      #bfff5e calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
     bottom / 100% var(--bl-h) no-repeat;
   background-origin: border-box;
   background-clip: border-box;
@@ -1086,6 +1046,7 @@ footer {
 
 .nav-button.tri-line {
   --tl-gap: 3px;
+  --pink-w: 2px;
   position: relative;
   min-height: 70px;
   border: 1px solid #bfff5e;
@@ -1100,15 +1061,15 @@ footer {
 }
 
 .nav-button.tri-line::before {
-  inset: calc(-2px - var(--tl-gap));
-  border: 1px solid #ff00aa;
-  border-radius: calc(13px + var(--tl-gap));
+  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #ff00aa;
+  border-radius: calc(12px + var(--tl-gap) + var(--pink-w));
 }
 
 .nav-button.tri-line::after {
-  inset: calc(-3px - 2 * var(--tl-gap));
+  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
   border: 1px solid #05bdfa;
-  border-radius: calc(14px + 2 * var(--tl-gap));
+  border-radius: calc(13px + 2 * var(--tl-gap) + var(--pink-w));
 }
 
 @media (max-width: 600px) {
@@ -1151,6 +1112,68 @@ footer {
   animation-delay: -2s;
 }
 
+.icon-row.advent-layout {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  --side-base: min(260px, 38cqw);
+  --dosei-w: min(400px, 80cqw);
+}
+.icon-row.advent-layout .dosei-link {
+  flex: 0 0 100%;
+  max-width: none;
+  padding-bottom: 6px;
+}
+.icon-row.advent-layout .dosei-img {
+  width: var(--dosei-w, min(400px, 80%));
+}
+.icon-row.advent-layout .side-icon {
+  flex: 0 1 auto;
+  max-width: 31cqw;
+}
+.icon-row.advent-layout .side-icon-img {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--side-base, 142px) * 0.548 * var(--side-ratio, 1));
+}
+.icon-row.advent-layout .side-icon:nth-child(3) { animation-duration: 5s; animation-delay: -1s; }
+.icon-row.advent-layout .side-icon:last-child { animation-duration: 5.4s; animation-delay: -2s; }
+
+.advent-icon .side-icon-img {
+  animation: adventShine 2.4s ease-in-out infinite;
+  will-change: filter;
+}
+.advent-icon::before,
+.advent-icon::after {
+  content: "✦";
+  position: absolute;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  text-shadow: 0 0 6px #fff, 0 0 14px #ff00aa, 0 0 26px #05bdfa;
+  pointer-events: none;
+  opacity: 0;
+  animation: adventTwinkle 1.6s ease-in-out infinite;
+}
+.advent-icon { position: relative; }
+.advent-icon::before { top: -6px; left: 6%; }
+.advent-icon::after { bottom: 8%; right: 2%; font-size: 17px; animation-delay: -.8s; }
+@keyframes adventShine {
+  0%   { filter: brightness(1.15) drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ff00aa) drop-shadow(0 0 26px #ff00aa); }
+  20%  { filter: brightness(1.5)  drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #ff6f00) drop-shadow(0 0 34px #ff6f00); }
+  40%  { filter: brightness(1.2) drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #bfff5e) drop-shadow(0 0 26px #07f068); }
+  60%  { filter: brightness(1.55) drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #05bdfa) drop-shadow(0 0 36px #05bdfa); }
+  80%  { filter: brightness(1.2) drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #a200ff) drop-shadow(0 0 26px #a200ff); }
+  100% { filter: brightness(1.15) drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ff00aa) drop-shadow(0 0 26px #ff00aa); }
+}
+@keyframes adventTwinkle {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent-icon .side-icon-img { animation: none; filter: brightness(1.25) drop-shadow(0 0 5px #fff) drop-shadow(0 0 16px #ff00aa); }
+  .advent-icon::before, .advent-icon::after { animation: none; opacity: .8; }
+}
+
 @keyframes sideFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-7px); }
@@ -1172,6 +1195,117 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .side-icon { animation: none; }
   .side-icon-img.is-pop { animation: none; }
+}
+
+/* ===== 丸ボタン + 周回ミニ土星 ===== */
+.nav-buttons.tri-nav {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 28px;
+}
+
+.nav-buttons.tri-nav .nav-button.orb {
+  --orb-size: clamp(76px, 22vw, 132px);
+  --orbit-gap: 18px;
+  --sat-size: clamp(17px, 4.6vw, 24px);
+  --dur: 7s;
+  --dir: normal;
+  flex: 0 0 var(--orb-size);
+  width: var(--orb-size);
+  height: var(--orb-size);
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  flex-direction: column;
+  text-align: center;
+  line-height: 1.15;
+}
+.nav-buttons.tri-nav .nav-button.orb:nth-child(2) { --dur: 9s;  --dir: reverse; }
+.nav-buttons.tri-nav .nav-button.orb:nth-child(3) { --dur: 6s; }
+
+.nav-button.orb.tri-line::before {
+  border-radius: 50%;
+}
+.nav-button.orb.tri-line::after {
+  border-radius: 50%;
+}
+
+.orb-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: clamp(.62rem, 2.7vw, 1rem);
+  letter-spacing: .03em;
+}
+.orb-emoji { font-size: 1.45em; line-height: 1; }
+
+.orb-orbit {
+  position: absolute;
+  inset: calc(var(--orbit-gap) * -1);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbSpin var(--dur) linear infinite var(--dir);
+}
+
+.orb-sat {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--sat-size);
+  height: var(--sat-size);
+  margin: calc(var(--sat-size) / -2) 0 0 calc(var(--sat-size) / -2);
+  animation: orbSpinBack var(--dur) linear infinite var(--dir);
+  filter: drop-shadow(0 0 4px var(--btn-color)) drop-shadow(0 0 9px var(--btn-color));
+}
+.orb-sat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sat-body { fill: var(--btn-color); stroke: #fff; stroke-width: 1.6; }
+.sat-ring { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .95; }
+
+@keyframes orbSpin     { to { transform: rotate(360deg);  } }
+@keyframes orbSpinBack { to { transform: rotate(-360deg); } }
+
+@media (max-width: 600px) {
+  .nav-buttons.tri-nav { gap: 12px; padding: 26px 12px; }
+  .nav-buttons.tri-nav .nav-button.orb {
+    --orb-size: clamp(64px, 19vw, 90px);
+    --orbit-gap: 16px;
+    --sat-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-orbit, .orb-sat { animation: none !important; }
+}
+
+.saturn-line {
+  height: 30px;
+  margin: 30px 0 6px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%2230%22%20viewBox%3D%220%200%20300%2030%22%3E%3Cg%20transform%3D%22translate%2830%2015%29%20rotate%28-22%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23ff00aa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2890%2015%29%20rotate%2816%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%2305bdfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%2015%29%20rotate%28-10%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23bfff5e%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28210%2015%29%20rotate%2822%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23a200ff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28270%2015%29%20rotate%28-18%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23ff6f00%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x left center / 300px 30px;
+  filter: drop-shadow(0 0 4px #a200ffcc) drop-shadow(0 0 8px #05bdfa66);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  animation: saturnLineScroll 24s linear infinite;
+  pointer-events: none;
+}
+.saturn-line.top {
+  margin: 22px 0;
+  animation-duration: 16s;
+}
+
+@keyframes saturnLineScroll {
+  to { background-position-x: -300px; }
+}
+
+.big-frame #guestbook {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .saturn-line { animation: none !important; }
 }
 </style>
 </head>
@@ -1210,13 +1344,7 @@ footer {
       <span class="kira-text intro-text" aria-hidden="true">ゆっくりしていってください。</span>
     </p>
 
-    <div class="icon-row">
-      <a class="side-icon" href="nikki.html" aria-label="きららの日記へ">
-        <img src="1_files/nikki.webp"
-             alt="きららの日記"
-             class="side-icon-img"
-             draggable="false" decoding="async">
-      </a>
+    <div class="icon-row advent-layout">
       <div class="dosei-link">
         <a href="prof.html"
            aria-label="プロフィールページへ">
@@ -1226,6 +1354,18 @@ footer {
                draggable="false" decoding="async">
         </a>
       </div>
+      <a class="side-icon" href="nikki.html" aria-label="きららの日記へ">
+        <img src="1_files/nikki.webp"
+             alt="きららの日記"
+             class="side-icon-img"
+             draggable="false" decoding="async">
+      </a>
+      <a class="side-icon advent-icon" href="advent.html" aria-label="星がたりアドベントカレンダーへ">
+        <img src="1_files/advent.webp"
+             alt="星がたりアドベントカレンダー"
+             class="side-icon-img"
+             draggable="false" decoding="async">
+      </a>
       <a class="side-icon" href="ho4.html" aria-label="星がたりへ">
         <img src="1_files/hoshigatari.webp"
              alt="星がたり"
@@ -1235,25 +1375,12 @@ footer {
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <img src="1_files/mini_dosei1.webp" alt="" decoding="async">
-        <img src="1_files/mini_dosei2.webp" alt="" class="flip" decoding="async">
-        <img src="1_files/mini_dosei3.webp" alt="" decoding="async">
-      </div>
-      <div class="marquee-group" aria-hidden="true">
-        <img src="1_files/mini_dosei1.webp" alt="" decoding="async">
-        <img src="1_files/mini_dosei2.webp" alt="" class="flip" decoding="async">
-        <img src="1_files/mini_dosei3.webp" alt="" decoding="async">
-      </div>
-    </div>
-  </div>
+  <div class="saturn-line top" aria-hidden="true"></div>
 
   <nav class="nav-buttons tri-nav" aria-label="メインメニュー">
-    <a class="nav-button tri-line rainbow" href="hello.html">🪐HELLO</a>
-    <a class="nav-button tri-line rainbow" href="oekaki.html">🎨OEKAKI</a>
-    <a class="nav-button tri-line rainbow" href="game.html">⭐️ASOBI</a>
+    <a class="nav-button orb tri-line rainbow" href="hello.html"><span class="orb-label"><span class="orb-emoji">🪐</span>HELLO</span><span class="orb-orbit" aria-hidden="true"><span class="orb-sat"><svg viewBox="0 0 40 40" focusable="false"><g transform="rotate(-22 20 20)"><ellipse class="sat-ring" cx="20" cy="20" rx="18" ry="5.6"/><circle class="sat-body" cx="20" cy="20" r="9.5"/><path class="sat-ring" d="M2 20A18 5.6 0 0 0 38 20"/></g></svg></span></span></a>
+    <a class="nav-button orb tri-line rainbow" href="oekaki.html"><span class="orb-label"><span class="orb-emoji">🎨</span>OEKAKI</span><span class="orb-orbit" aria-hidden="true"><span class="orb-sat"><svg viewBox="0 0 40 40" focusable="false"><g transform="rotate(-22 20 20)"><ellipse class="sat-ring" cx="20" cy="20" rx="18" ry="5.6"/><circle class="sat-body" cx="20" cy="20" r="9.5"/><path class="sat-ring" d="M2 20A18 5.6 0 0 0 38 20"/></g></svg></span></span></a>
+    <a class="nav-button orb tri-line rainbow" href="game.html"><span class="orb-label"><span class="orb-emoji">⭐️</span>ASOBI</span><span class="orb-orbit" aria-hidden="true"><span class="orb-sat"><svg viewBox="0 0 40 40" focusable="false"><g transform="rotate(-22 20 20)"><ellipse class="sat-ring" cx="20" cy="20" rx="18" ry="5.6"/><circle class="sat-body" cx="20" cy="20" r="9.5"/><path class="sat-ring" d="M2 20A18 5.6 0 0 0 38 20"/></g></svg></span></span></a>
   </nav>
 
   <div class="sub-links">
@@ -1269,6 +1396,8 @@ footer {
        target="_blank" rel="noopener noreferrer">💬 LINE</a>
     <button id="share-copy" class="site-share-btn copy-btn" type="button">🔗 URLコピー</button>
   </div>
+
+  <div class="saturn-line" aria-hidden="true"></div>
 
   <section class="section" id="guestbook">
     <h2>✦ GUESTBOOK ✦</h2>
@@ -1296,7 +1425,8 @@ footer {
 
   <section class="section" id="updates">
     <h2>✦ UPDATE LOG ✦</h2>
-      <ul class="history"><li data-new="2026-11-28"><time datetime="2026-11-28">2026.11.28</time>💳シェアカードつけました……(´ᯅ`; )</li>
+      <ul class="history"><li data-new="2026-12-01"><time datetime="2026-12-01">2026.12.01</time>アドベントカレンダー作り申す（　👁️　👄　👁️　）</li>
+      <li><time datetime="2026-11-28">2026.11.28</time>💳シェアカードつけました……(´ᯅ`; )</li>
       <li><time datetime="2026-11-25">2026.11.25</time>「🌎星がたり」に「地球🌎」にお越し頂きました(´ω`)</li>
       <li><time datetime="2026-11-24">2026.11.24</time>「🌎星がたり」に「タウ・セチ e」上げました🍘</li>
       <li><time datetime="2026-11-22">2026.11.22</time>「🌎星がたり」に「まけまけ」上げました(👁️ _ 👁️)</li>
@@ -2046,72 +2176,6 @@ window.addEventListener("DOMContentLoaded", () => {
   run();
 })();
 
-(() => {
-  const marquee = document.querySelector(".marquee");
-  const track = document.querySelector(".marquee-track");
-
-  if (!marquee || !track) return;
-
-  const SPEED = 40;
-  const original = track.querySelector(".marquee-group");
-  if (!original) return;
-  const template = original.cloneNode(true);
-  template.removeAttribute("aria-hidden");
-
-  let lastWidth = 0;
-  let buildId = 0;
-
-  function imagesReady(root) {
-    const imgs = Array.from(root.querySelectorAll("img"));
-    return Promise.all(imgs.map((img) =>
-      (img.complete && img.naturalWidth > 0) ? Promise.resolve() : new Promise((resolve) => {
-        const done = () => resolve();
-        img.addEventListener("load", done, { once: true });
-        img.addEventListener("error", done, { once: true });
-        setTimeout(done, 3000);
-      })
-    ));
-  }
-
-  async function build(retry = 0) {
-    const id = ++buildId;
-    track.style.animation = "none";
-    track.innerHTML = "";
-    const first = template.cloneNode(true);
-    track.appendChild(first);
-
-    await imagesReady(first);
-    if (id !== buildId) return;
-
-    const groupWidth = first.getBoundingClientRect().width;
-    if (!groupWidth || groupWidth < 60) {
-      if (retry < 5) setTimeout(() => build(retry + 1), 300);
-      return;
-    }
-
-    const count = Math.ceil(marquee.clientWidth / groupWidth) + 2;
-    for (let i = 1; i < count; i++) {
-      const clone = template.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    }
-
-    track.style.setProperty("--marquee-shift", `-${groupWidth}px`);
-    track.style.animation = `marqueeScroll ${groupWidth / SPEED}s linear infinite`;
-    lastWidth = marquee.clientWidth;
-  }
-
-  imagesReady(original).then(() => build());
-
-  window.addEventListener("resize", () => {
-    if (marquee.clientWidth === lastWidth) return;
-    build();
-  }, { passive: true });
-
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) build();
-  });
-})();
 </script>
 
 <script>
