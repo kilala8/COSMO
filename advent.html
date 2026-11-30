@@ -742,7 +742,10 @@ h1 {
 @keyframes doorPulse { from { box-shadow: 0 0 8px var(--c), inset 0 0 10px color-mix(in srgb, var(--c) 18%, transparent); } to { box-shadow: 0 0 24px var(--c), 0 0 42px var(--c), inset 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); } }
 @keyframes doorShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-3px)} }
 .advent-btn[hidden], .advent-img[hidden] { display: none; }
-.advent-toast { min-height: 1.6em; margin: -18px 0 22px; color: var(--yellow); font-size: .88rem; font-weight: bold; }
+.advent-toast { width: fit-content; max-width: 100%; min-height: 1.6em; margin: -18px auto 22px; color: transparent; font-size: .88rem; font-weight: bold;
+  background: linear-gradient(90deg, #ff00aa, #ff6f00, #bfff5e, #05bdfa, #a200ff, #ff00aa); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: mqFlow 6s linear infinite; }
 .advent-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px 14px; background: rgba(5,3,18,.9); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
 .advent-modal.is-open { opacity: 1; visibility: visible; }
 .advent-card { --c: #05bdfa; position: relative; width: min(560px, 100%); max-height: 100%; overflow-y: auto; padding: 26px 22px 24px; border: 2px solid var(--c); border-radius: 20px; background: rgba(18,10,40,.95); box-shadow: 0 0 20px var(--c), inset 0 0 22px color-mix(in srgb, var(--c) 20%, transparent); text-align: left; transform: scale(.94); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -765,11 +768,11 @@ h1 {
 .mq-rb { background: linear-gradient(90deg, #ff00aa, #ff6f00, #bfff5e, #05bdfa, #a200ff, #ff00aa); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 6px #ff00aa66); animation: mqFlow 4s linear infinite; }
 .mq-em { margin: 0 .3em; }
 @keyframes mqFlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
-.advent-sub { margin: 0 auto 26px; padding: 12px 8px; max-width: 760px; color: #ff7fd8; font-size: clamp(.95rem, 2.8vw, 1.1rem); font-weight: bold; line-height: 1.9; letter-spacing: .04em; overflow-wrap: anywhere; }
+.advent-sub { margin: 0 auto 26px; padding: 12px 8px; max-width: 760px; color: #ff00aa; font-size: clamp(.95rem, 2.8vw, 1.1rem); font-weight: bold; line-height: 1.9; letter-spacing: .04em; overflow-wrap: anywhere; }
 .wave-ch { display: inline-block; white-space: pre; animation: chWave 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -0.11s); }
 @keyframes chWave {
   0%, 100% { transform: translateY(0); text-shadow: 0 0 5px #ff00aa88; }
-  50% { transform: translateY(-4px); text-shadow: 0 0 6px #fff, 0 0 14px #ff00aa, 0 0 26px #ff00aa88; }
+  50% { transform: translateY(-4px); text-shadow: 0 0 8px #ff00aa, 0 0 20px #ff00aa88; }
 }
 .sparkle-wrap { position: relative; }
 .sparkle-wrap > :not(.sparkle-layer) { position: relative; z-index: 1; }
@@ -786,32 +789,104 @@ h1 {
 .frame-sparkles ~ * { position: relative; z-index: 1; }
 @media (max-width: 480px) { .advent-sub { font-size: 3.2vw; letter-spacing: 0; padding-left: 0; padding-right: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .wave-ch, .mq-rb { animation: none; }
+  .wave-ch, .mq-rb, .advent-toast { animation: none; }
   .sp { animation: none; opacity: .55; }
 }
 @media (max-width: 700px) { .advent-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; } .door-num { font-size: 1.7rem; } }
 
-.saturn-line {
-  height: 30px;
-  margin: 30px 0 6px;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%2230%22%20viewBox%3D%220%200%20300%2030%22%3E%3Cg%20transform%3D%22translate%2830%2015%29%20rotate%28-22%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23ff00aa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2890%2015%29%20rotate%2816%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%2305bdfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%2015%29%20rotate%28-10%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23bfff5e%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28210%2015%29%20rotate%2822%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23a200ff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28270%2015%29%20rotate%28-18%29%22%3E%3Cellipse%20rx%3D%2215%22%20ry%3D%224.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20r%3D%227.2%22%20fill%3D%22%23ff6f00%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15%200A15%204.6%200%200%200%2015%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x left center / 300px 30px;
-  filter: drop-shadow(0 0 4px #a200ffcc) drop-shadow(0 0 8px #05bdfa66);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  animation: saturnLineScroll 24s linear infinite;
+.advent-logo { padding: 40px 0; }
+.saturn-frame { position: relative; width: min(560px, 86%); margin: 0 auto; }
+.saturn-frame .advent-logo-img { width: 100%; }
+.saturn-orbit {
+  --orbit-gap: 22px;
+  --sat-size: 30px;
+  position: absolute;
+  inset: calc(var(--orbit-gap) * -1);
   pointer-events: none;
 }
-@keyframes saturnLineScroll {
-  to { background-position-x: -300px; }
+.orbit-sat {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--sat-size); height: var(--sat-size);
+  will-change: transform;
+  filter: drop-shadow(0 0 4px #a200ffcc) drop-shadow(0 0 8px #05bdfa66);
 }
-.advent-logo .saturn-line {
-  width: min(560px, 92%);
-  margin: 2px auto;
+.orbit-sat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 600px) {
+  .advent-logo { padding: 32px 0; }
+  .saturn-orbit { --orbit-gap: 16px; --sat-size: 24px; }
 }
-.advent-logo .saturn-line.rev { animation-direction: reverse; }
-@media (prefers-reduced-motion: reduce) {
-  .saturn-line { animation: none !important; }
+
+.site-share-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  padding: 16px 12px;
+  border: 1px dashed #a200ffaa;
+  border-radius: 14px;
+  background: rgba(18, 10, 40, 0.62);
 }
+
+.site-share-label {
+  color: var(--pink);
+  font-size: .8rem;
+  font-weight: bold;
+  letter-spacing: .1em;
+  text-shadow: 0 0 8px #ff00aa80;
+  flex-basis: 100%;
+}
+
+.site-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--cyan);
+  border-radius: 9px;
+  background: rgba(18, 10, 40, .7);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 8px #05bdfa4d;
+  transition: all .2s ease;
+}
+
+.site-share-btn:hover {
+  background: var(--cyan);
+  color: #070720;
+  box-shadow: 0 0 16px var(--cyan);
+  transform: translateY(-2px);
+}
+
+.site-share-btn.line-btn {
+  border-color: #bfff5e;
+  box-shadow: 0 0 8px #bfff5e4d;
+}
+
+.site-share-btn.line-btn:hover {
+  background: #bfff5e;
+  color: #070720;
+  box-shadow: 0 0 16px #bfff5e;
+}
+
+.site-share-btn.copy-btn {
+  border-color: var(--pink);
+  box-shadow: 0 0 8px #ff00aa4d;
+}
+
+.site-share-btn.copy-btn:hover {
+  background: var(--pink);
+  color: #070720;
+  box-shadow: 0 0 16px var(--pink);
+}
+.advent-share-wrap { margin: 0 0 26px; }
+.advent-share-wrap .site-share-area { margin-top: 0; }
 </style>
 </head>
 
@@ -839,13 +914,14 @@ h1 {
     </header>
 
     <div class="sparkle-wrap advent-logo" data-sparkle="logo">
-      <div class="saturn-line" aria-hidden="true"></div>
-      <h1 class="advent-logo-h">
-        <img src="1_files/advent2.webp" alt="星がたりアドベントカレンダー" class="advent-logo-img" draggable="false" decoding="async"
-             onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-        <span class="advent-logo-fallback" hidden>🎄 星がたり アドベントカレンダー ✨</span>
-      </h1>
-      <div class="saturn-line rev" aria-hidden="true"></div>
+      <div class="saturn-frame">
+        <h1 class="advent-logo-h">
+          <img src="1_files/advent2.webp" alt="星がたりアドベントカレンダー" class="advent-logo-img" draggable="false" decoding="async"
+               onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="advent-logo-fallback" hidden>🎄 星がたり アドベントカレンダー ✨</span>
+        </h1>
+        <div class="saturn-orbit" id="saturnOrbit" aria-hidden="true"></div>
+      </div>
     </div>
 
     <div class="marquee advent-marquee" aria-label="ページを開いた意味は、あなたにしかわからない">
@@ -854,6 +930,18 @@ h1 {
 
     <p class="advent-sub sparkle-wrap" data-sparkle="text" id="adventSub" data-text="12/1〜12/25 毎日ひとつ扉が開き、&#10;役に立つか否か不明な情報が出ます( 👁️ _ 👁️ )✨">12/1〜12/25 毎日ひとつ扉が開き、<br>役に立つか否か不明な情報が出ます( 👁️ _ 👁️ )✨</p>
     <p class="advent-toast" id="adventToast" aria-live="polite"></p>
+
+    <div class="advent-share-wrap">
+      <div class="site-share-area">
+        <span class="site-share-label">🪐 SHARE 🌎</span>
+        <a id="share-x" class="site-share-btn"
+           target="_blank" rel="noopener noreferrer">𝕏 Post</a>
+        <a id="share-line" class="site-share-btn line-btn"
+           target="_blank" rel="noopener noreferrer">💬 LINE</a>
+        <button id="share-copy" class="site-share-btn copy-btn" type="button">🔗 URLコピー</button>
+      </div>
+    </div>
+
     <div class="advent-grid" id="adventGrid"></div>
 
     <div class="page-back-wrap">
@@ -1561,6 +1649,130 @@ document.addEventListener("click", (event) => {
       box.appendChild(sp);
     });
     sub.appendChild(box);
+  }
+})();
+</script>
+<script>
+(() => {
+  const SHARE_VER = "2";
+  const currentUrl = window.location.href.split(/[?#]/)[0] + "?v=" + SHARE_VER;
+  const siteTitle = "✨🪐( ´ᯅ` )🌎✨ KILALA no ZONE";
+  const shareX = document.getElementById("share-x");
+  const shareLine = document.getElementById("share-line");
+  const shareCopy = document.getElementById("share-copy");
+
+  const shareText = siteTitle + "\n🎄星がたりアドベントカレンダー🪐";
+
+  if (shareX) {
+    shareX.href =
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}` +
+      `&url=${encodeURIComponent(currentUrl)}&hashtags=KILALA_ZONE`;
+  }
+
+  if (shareLine) {
+    shareLine.href =
+      `https://line.me/R/msg/text/?${encodeURIComponent(shareText + "\n" + currentUrl)}`;
+  }
+
+  if (shareCopy) {
+    shareCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        shareCopy.textContent = "✓ コピーしたじょ！";
+      } catch (error) {
+        window.prompt("このURLをコピーしてください", currentUrl);
+      }
+
+      window.setTimeout(() => {
+        shareCopy.textContent = "🔗 URLコピー";
+      }, 1800);
+    });
+  }
+})();
+</script>
+<script>
+(() => {
+  const orbit = document.getElementById("saturnOrbit");
+  if (!orbit) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COLORS = ["#ff00aa", "#05bdfa", "#bfff5e", "#a200ff", "#ff6f00"];
+  const TILTS = [-22, 16, -10, 22, -18];
+  const SPEED = 22;      // 周回スピード（px/秒）
+  const SPACING = 64;    // 土星どうしの間隔（px）
+  const NS = "http://www.w3.org/2000/svg";
+
+  let sats = [], W = 0, H = 0, R = 0, P = 0, size = 30;
+
+  function makeSat(i) {
+    const el = document.createElement("span");
+    el.className = "orbit-sat";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "-16 -16 32 32");
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "rotate(" + TILTS[i % TILTS.length] + ")");
+    const mk = (tag, attrs) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
+    };
+    g.appendChild(mk("ellipse", { rx: 15, ry: 4.6, fill: "none", stroke: "#fff", "stroke-width": 1.8, opacity: .9 }));
+    g.appendChild(mk("circle", { r: 7.2, fill: COLORS[i % COLORS.length], stroke: "#fff", "stroke-width": 1.3 }));
+    g.appendChild(mk("path", { d: "M-15 0A15 4.6 0 0 0 15 0", fill: "none", stroke: "#fff", "stroke-width": 1.8, "stroke-linecap": "round" }));
+    svg.appendChild(g);
+    el.appendChild(svg);
+    return el;
+  }
+
+  function pointAt(s) {
+    const a = W - 2 * R, b = H - 2 * R, q = Math.PI * R / 2;
+    if (s < a) return [R + s, 0]; s -= a;
+    if (s < q) { const t = s / R; return [W - R + R * Math.sin(t), R - R * Math.cos(t)]; } s -= q;
+    if (s < b) return [W, R + s]; s -= b;
+    if (s < q) { const t = s / R; return [W - R + R * Math.cos(t), H - R + R * Math.sin(t)]; } s -= q;
+    if (s < a) return [W - R - s, H]; s -= a;
+    if (s < q) { const t = s / R; return [R - R * Math.sin(t), H - R + R * Math.cos(t)]; } s -= q;
+    if (s < b) return [0, H - R - s]; s -= b;
+    const t = s / R; return [R - R * Math.cos(t), R - R * Math.sin(t)];
+  }
+
+  function measure() {
+    W = orbit.clientWidth; H = orbit.clientHeight;
+    R = Math.max(1, Math.min(30, W / 2 - 1, H / 2 - 1));
+    P = 2 * (W - 2 * R) + 2 * (H - 2 * R) + 2 * Math.PI * R;
+    const n = Math.max(6, Math.round(P / SPACING));
+    if (n !== sats.length) {
+      orbit.textContent = "";
+      sats = Array.from({ length: n }, (_, i) => makeSat(i));
+      sats.forEach((el) => orbit.appendChild(el));
+    }
+    size = sats[0] ? sats[0].offsetWidth : 30;
+  }
+
+  function place(offset) {
+    const n = sats.length, gap = P / n;
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pointAt((offset + i * gap) % P);
+      sats[i].style.transform = "translate(" + (x - size / 2).toFixed(1) + "px," + (y - size / 2).toFixed(1) + "px)";
+    }
+  }
+
+  let raf = 0, t0 = performance.now(), visible = true;
+  function frame(now) {
+    place(((now - t0) / 1000 * SPEED) % P);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf && visible && !reduce) raf = requestAnimationFrame(frame); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+  measure(); place(0); start();
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => { measure(); place(reduce ? 0 : ((performance.now() - t0) / 1000 * SPEED) % P); }).observe(orbit);
+  } else {
+    window.addEventListener("resize", () => { measure(); place(0); });
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; visible ? start() : stop(); }).observe(orbit);
   }
 })();
 </script>
