@@ -138,7 +138,6 @@ main {
     0 0 15px #ff00aa88,
     0 0 35px #ff00aa44,
     inset 0 0 25px #a200ff33;
-  backdrop-filter: blur(3px);
   animation: fadeIn 1.6s ease;
 }
 
@@ -196,13 +195,13 @@ h1 {
 
 @keyframes neonBowaa {
   0%   { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
-  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa) drop-shadow(0 0 46px #a200ff99); }
+  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa); }
   25%  { filter: drop-shadow(0 0 3px #05bdfaaa) drop-shadow(0 0 8px #05bdfa66); }
-  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa) drop-shadow(0 0 46px #05bdfa99); }
+  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa); }
   50%  { filter: drop-shadow(0 0 3px #bfff5eaa) drop-shadow(0 0 8px #07f06866); }
-  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068) drop-shadow(0 0 46px #bfff5e99); }
+  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068); }
   75%  { filter: drop-shadow(0 0 3px #a200ffaa) drop-shadow(0 0 8px #a200ff66); }
-  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff) drop-shadow(0 0 46px #ff6f0088); }
+  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff); }
   100% { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
 }
 
@@ -1582,6 +1581,20 @@ document.addEventListener("dragstart", (e) => {
     };
   }
 
+  function resetSpore(sp) {
+    sp.x = Math.random() * width;
+    sp.y = height + 10;
+    sp.size = Math.random() * 2.1 + 0.5;
+    sp.speed = Math.random() * 0.55 + 0.12;
+    sp.drift = (Math.random() - 0.5) * 0.45;
+    sp.alpha = Math.random() * 0.5 + 0.35;
+    sp.color = colors[Math.floor(Math.random() * colors.length)];
+    sp.phase = Math.random() * Math.PI * 2;
+    sp.tw = Math.random() * Math.PI * 2;
+    sp.twSpeed = 0.03 + Math.random() * 0.07;
+    sp.star = Math.random() < 0.2;
+  }
+
   function render(advance) {
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
@@ -1593,7 +1606,7 @@ document.addEventListener("dragstart", (e) => {
   }
 
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.5 : 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.5 : 1.25);
     const prevWidth = width;
 
     width = window.innerWidth;
@@ -1605,7 +1618,7 @@ document.addEventListener("dragstart", (e) => {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     if (!spores.length || width !== prevWidth) {
-      const count = Math.min(180, Math.max(60, Math.floor((width * height) / 8500)));
+      const count = Math.min(130, Math.max(60, Math.floor((width * height) / 8500)));
       const total = IS_TOUCH ? Math.ceil(count * 0.6) : count;
       spores = Array.from({ length: total }, () => createSpore(true));
     }
@@ -1624,7 +1637,7 @@ document.addEventListener("dragstart", (e) => {
       spore.x += (spore.drift + Math.sin(spore.phase) * 0.12) * STEP;
       spore.y -= spore.speed * STEP;
 
-      if (spore.y < -10) Object.assign(spore, createSpore(false));
+      if (spore.y < -10) resetSpore(spore);
       if (spore.x < -10) spore.x = width + 10;
       if (spore.x > width + 10) spore.x = -10;
     }
