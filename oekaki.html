@@ -355,7 +355,7 @@
       isolation: isolate;
       overflow: hidden;
       overflow: clip;
-      touch-action: none;
+      touch-action: pan-y;
       border-radius: 16px;
     }
 
@@ -1267,9 +1267,19 @@
       balls = [];
 
       const gWidth = gallery.clientWidth || 800;
-      const gHeight = gallery.clientHeight || 560;
 
-      const diameters = artworks.map(() => 54 + Math.random() * 28);
+      // 狭い画面では玉を少しだけ小さく
+      const ballScale = Math.max(0.8, Math.min(1, gWidth / 700));
+      const diameters = artworks.map(() => (54 + Math.random() * 28) * ballScale);
+
+      // 作品が増えたぶんだけ、玉の領域を縦に自動で広げる（玉が占める面積が約4割以下になるように）
+      const avgD = diameters.reduce((sum, d) => sum + d, 0) / diameters.length;
+      const cellArea = Math.PI * Math.pow(avgD / 2 + 8, 2);
+      const neededHeight = Math.ceil((artworks.length * cellArea) / 0.38 / gWidth);
+      gallery.style.height = "";
+      const baseHeight = gallery.clientHeight || 560;
+      const gHeight = Math.max(baseHeight, neededHeight);
+      gallery.style.height = gHeight + "px";
       
       for (let i = 0; i < artworks.length; i++) {
         const d = diameters[i];

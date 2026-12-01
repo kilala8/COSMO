@@ -242,9 +242,19 @@ h1 {
   margin: 0;
   padding-left: 100%;
   color: var(--yellow);
+  font-size: 1.2em;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 10px #ff6f0066;
   animation: scrollText 25s linear infinite;
+}
+
+.marquee .mq-rainbow {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff00aa, #ff6f00, #bfff5e, #05bdfa, #a200ff, #ff00aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 @keyframes scrollText {
@@ -749,7 +759,7 @@ h1 {
     </header>
 
     <div class="marquee">
-      <p>🪐ページを開いた意味は、あなたにしかわからない 🌎</p>
+      <p>🪐<span class="mq-rainbow">ページを開いた意味は、あなたにしかわからない</span> 🌎</p>
     </div>
 
     <div class="site-grid">
