@@ -46,7 +46,7 @@
 
   .snow{
     position:absolute;pointer-events:none;font-size:22px;animation:snowfall linear forwards;
-    color: #05bdfa; text-shadow: 0 0 10px #05bdfa, 0 0 20px #ff00aa;
+    color: #05bdfa; text-shadow: 0 0 10px #05bdfa;
   }
   @keyframes snowfall{
     0%{transform:translateY(-100px) translateX(0) rotate(0deg);opacity:0}
@@ -62,12 +62,11 @@
 
   .poop-inner {
     font-size: 24px; position: relative; z-index: 2; cursor: pointer;
-    filter: drop-shadow(0 0 8px var(--glow-color, #ff00aa));
+    text-shadow: 0 0 8px var(--glow-color, #ff00aa);
   }
 
   .poop-light {
-    position: absolute; width: 28px; height: 28px; border-radius: 50%;
-    filter: blur(10px);
+    position: absolute; width: 44px; height: 44px; border-radius: 50%;
     z-index: 1; opacity: 0.9;
   }
 
@@ -108,7 +107,7 @@ for(let i=0; i<250; i++){
 
   const light = document.createElement('div');
   light.className = 'poop-light';
-  light.style.backgroundColor = glowColor;
+  light.style.background = `radial-gradient(circle, ${glowColor} 0%, ${glowColor}00 70%)`;
   
   const inner = document.createElement('div');
   inner.className = 'poop-inner';
@@ -138,7 +137,7 @@ document.addEventListener('mousemove', e => {
 });
 
 function snow(){
-  for(let i=0; i<4; i++){
+  for(let i=0; i<3; i++){
     const s = document.createElement('div');
     s.className='snow';
     s.innerText = ['❄','❅','❆','✴','✿','✨','✧'][Math.floor(Math.random()*7)];
@@ -150,7 +149,7 @@ function snow(){
     setTimeout(() => s.remove(), dur * 1000);
   }
 }
-setInterval(snow, 800);
+setInterval(snow, 900);
 
 function animate(){
   poops.forEach(p => {

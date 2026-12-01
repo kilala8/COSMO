@@ -145,7 +145,6 @@ main {
     0 0 15px #ff00aa88,
     0 0 35px #ff00aa44,
     inset 0 0 25px #a200ff33;
-  backdrop-filter: blur(3px);
   animation: fadeIn 1.6s ease;
 }
 
@@ -178,31 +177,14 @@ h1 {
 @keyframes neonFlicker {
   0%, 17%, 21%, 24%, 52%, 56%, 80%, 83%, 100% {
     opacity: 1;
-    color: #ffe3f7;
-    text-shadow:
-      0 0 4px #fff,
-      0 0 10px #ff00aa,
-      0 0 22px #ff00aa,
-      0 0 44px #ff00aa,
-      0 0 80px #ff00aa88,
-      0 0 6px #05bdfa66;
   }
 
   18%, 22%, 54%, 81% {
     opacity: 0.55;
-    color: #c98ab5;
-    text-shadow:
-      0 0 2px #ff00aa66,
-      0 0 6px #ff00aa44;
   }
 
   19%, 23%, 55%, 82% {
     opacity: 0.9;
-    color: #ffd0f0;
-    text-shadow:
-      0 0 3px #fff,
-      0 0 8px #ff00aa,
-      0 0 16px #ff00aa;
   }
 }
 
@@ -229,7 +211,6 @@ h1 {
   box-shadow:
     0 0 12px rgba(191, 255, 94, 0.4),
     inset 0 0 10px rgba(191, 255, 94, 0.2);
-  backdrop-filter: blur(2px);
 }
 
 #log div {
@@ -454,6 +435,7 @@ h1 {
 
 .big-frame {
   --tl-gap: 3px;
+  --pink-w: 3px;
   border: 1px solid #bfff5e;
   box-shadow:
     0 0 4px #bfff5e,
@@ -471,9 +453,9 @@ h1 {
 }
 
 .big-frame::before {
-  inset: calc(-2px - var(--tl-gap));
-  border: 1px solid #ff00aa;
-  border-radius: calc(25px + var(--tl-gap));
+  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #ff00aa;
+  border-radius: calc(24px + var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #ff00aa,
     0 0 12px 1px rgba(255, 0, 170, .5),
@@ -483,9 +465,9 @@ h1 {
 }
 
 .big-frame::after {
-  inset: calc(-3px - 2 * var(--tl-gap));
+  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
   border: 1px solid #05bdfa;
-  border-radius: calc(26px + 2 * var(--tl-gap));
+  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #05bdfa,
     0 0 12px 1px rgba(5, 189, 250, .5),
@@ -602,13 +584,13 @@ h1 {
 
 @keyframes neonBowaa {
   0%   { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
-  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa) drop-shadow(0 0 46px #a200ff99); }
+  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa); }
   25%  { filter: drop-shadow(0 0 3px #05bdfaaa) drop-shadow(0 0 8px #05bdfa66); }
-  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa) drop-shadow(0 0 46px #05bdfa99); }
+  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa); }
   50%  { filter: drop-shadow(0 0 3px #bfff5eaa) drop-shadow(0 0 8px #07f06866); }
-  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068) drop-shadow(0 0 46px #bfff5e99); }
+  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068); }
   75%  { filter: drop-shadow(0 0 3px #a200ffaa) drop-shadow(0 0 8px #a200ff66); }
-  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff) drop-shadow(0 0 46px #ff6f0088); }
+  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff); }
   100% { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
 }
 
@@ -649,15 +631,16 @@ h1 {
 }
 .hero-banner {
   --bl-gap: var(--tl-gap, 3px);
-  --bl-h: calc(3px + 2 * var(--bl-gap));
+  --bl-pink: var(--pink-w, 3px);
+  --bl-h: calc(2px + 2 * var(--bl-gap) + var(--bl-pink));
   border-bottom: var(--bl-h) solid transparent;
   background:
     linear-gradient(to bottom,
       #05bdfa 0 1px,
       transparent 1px calc(1px + var(--bl-gap)),
-      #ff00aa calc(1px + var(--bl-gap)) calc(2px + var(--bl-gap)),
-      transparent calc(2px + var(--bl-gap)) calc(2px + 2 * var(--bl-gap)),
-      #bfff5e calc(2px + 2 * var(--bl-gap)) var(--bl-h))
+      #ff00aa calc(1px + var(--bl-gap)) calc(1px + var(--bl-gap) + var(--bl-pink)),
+      transparent calc(1px + var(--bl-gap) + var(--bl-pink)) calc(1px + 2 * var(--bl-gap) + var(--bl-pink)),
+      #bfff5e calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
     bottom / 100% var(--bl-h) no-repeat;
   background-origin: border-box;
   background-clip: border-box;
@@ -872,6 +855,20 @@ function summon(e) {
     };
   }
 
+  function resetSpore(sp) {
+    sp.x = Math.random() * width;
+    sp.y = height + 10;
+    sp.size = Math.random() * 2.1 + 0.5;
+    sp.speed = Math.random() * 0.55 + 0.12;
+    sp.drift = (Math.random() - 0.5) * 0.45;
+    sp.alpha = Math.random() * 0.5 + 0.35;
+    sp.color = colors[Math.floor(Math.random() * colors.length)];
+    sp.phase = Math.random() * Math.PI * 2;
+    sp.tw = Math.random() * Math.PI * 2;
+    sp.twSpeed = 0.03 + Math.random() * 0.07;
+    sp.star = Math.random() < 0.2;
+  }
+
   function render(advance) {
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
@@ -883,7 +880,7 @@ function summon(e) {
   }
 
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.5 : 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1.5 : 1.25);
     const prevWidth = width;
 
     width = window.innerWidth;
@@ -895,7 +892,7 @@ function summon(e) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     if (!spores.length || width !== prevWidth) {
-      const count = Math.min(180, Math.max(60, Math.floor((width * height) / 8500)));
+      const count = Math.min(130, Math.max(60, Math.floor((width * height) / 8500)));
       const total = IS_TOUCH ? Math.ceil(count * 0.6) : count;
       spores = Array.from({ length: total }, () => createSpore(true));
     }
@@ -914,7 +911,7 @@ function summon(e) {
       spore.x += (spore.drift + Math.sin(spore.phase) * 0.12) * STEP;
       spore.y -= spore.speed * STEP;
 
-      if (spore.y < -10) Object.assign(spore, createSpore(false));
+      if (spore.y < -10) resetSpore(spore);
       if (spore.x < -10) spore.x = width + 10;
       if (spore.x > width + 10) spore.x = -10;
     }

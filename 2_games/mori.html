@@ -124,8 +124,6 @@
         0 0 15px #ff00aa88,
         0 0 35px #ff00aa44,
         inset 0 0 25px #a200ff33;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
       width: 93%;
     }
 
@@ -160,7 +158,6 @@
       box-shadow:
         0 0 12px rgba(5, 189, 250, 0.3),
         inset 0 0 15px rgba(162, 0, 255, 0.15);
-      backdrop-filter: blur(2px);
     }
 
     .question p {
@@ -393,13 +390,13 @@
 
 @keyframes neonBowaa {
   0%   { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
-  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa) drop-shadow(0 0 46px #a200ff99); }
+  12.5% { filter: drop-shadow(0 0 10px #ff00aa) drop-shadow(0 0 24px #ff00aa); }
   25%  { filter: drop-shadow(0 0 3px #05bdfaaa) drop-shadow(0 0 8px #05bdfa66); }
-  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa) drop-shadow(0 0 46px #05bdfa99); }
+  37.5% { filter: drop-shadow(0 0 10px #05bdfa) drop-shadow(0 0 24px #05bdfa); }
   50%  { filter: drop-shadow(0 0 3px #bfff5eaa) drop-shadow(0 0 8px #07f06866); }
-  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068) drop-shadow(0 0 46px #bfff5e99); }
+  62.5% { filter: drop-shadow(0 0 10px #bfff5e) drop-shadow(0 0 24px #07f068); }
   75%  { filter: drop-shadow(0 0 3px #a200ffaa) drop-shadow(0 0 8px #a200ff66); }
-  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff) drop-shadow(0 0 46px #ff6f0088); }
+  87.5% { filter: drop-shadow(0 0 10px #a200ff) drop-shadow(0 0 24px #a200ff); }
   100% { filter: drop-shadow(0 0 3px #ff00aaaa) drop-shadow(0 0 8px #ff00aa66); }
 }
 
@@ -485,6 +482,7 @@
 
 .outer-container {
   --tl-gap: 3px;
+  --pink-w: 3px;
   border: 1px solid #bfff5e;
   box-shadow:
     0 0 4px #bfff5e,
@@ -502,9 +500,9 @@
 }
 
 .outer-container::before {
-  inset: calc(-2px - var(--tl-gap));
-  border: 1px solid #ff00aa;
-  border-radius: calc(25px + var(--tl-gap));
+  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #ff00aa;
+  border-radius: calc(24px + var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #ff00aa,
     0 0 12px 1px rgba(255, 0, 170, .5),
@@ -514,9 +512,9 @@
 }
 
 .outer-container::after {
-  inset: calc(-3px - 2 * var(--tl-gap));
+  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
   border: 1px solid #05bdfa;
-  border-radius: calc(26px + 2 * var(--tl-gap));
+  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #05bdfa,
     0 0 12px 1px rgba(5, 189, 250, .5),
@@ -559,15 +557,16 @@
 
 .hero-banner {
   --bl-gap: var(--tl-gap, 3px);
-  --bl-h: calc(3px + 2 * var(--bl-gap));
+  --bl-pink: var(--pink-w, 3px);
+  --bl-h: calc(2px + 2 * var(--bl-gap) + var(--bl-pink));
   border-bottom: var(--bl-h) solid transparent;
   background:
     linear-gradient(to bottom,
       #05bdfa 0 1px,
       transparent 1px calc(1px + var(--bl-gap)),
-      #ff00aa calc(1px + var(--bl-gap)) calc(2px + var(--bl-gap)),
-      transparent calc(2px + var(--bl-gap)) calc(2px + 2 * var(--bl-gap)),
-      #bfff5e calc(2px + 2 * var(--bl-gap)) var(--bl-h))
+      #ff00aa calc(1px + var(--bl-gap)) calc(1px + var(--bl-gap) + var(--bl-pink)),
+      transparent calc(1px + var(--bl-gap) + var(--bl-pink)) calc(1px + 2 * var(--bl-gap) + var(--bl-pink)),
+      #bfff5e calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
     bottom / 100% var(--bl-h) no-repeat;
   background-origin: border-box;
   background-clip: border-box;

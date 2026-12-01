@@ -2,21 +2,28 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Candy</title>
 <style>
+html, body { height:100%; }
 body { 
     margin:0; 
     padding:0; 
     overflow:hidden; 
+    overscroll-behavior:none;
     background:#070720; 
     user-select: none;
     -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
 }
-canvas { display:block; }
+canvas { display:block; touch-action:none; }
 
 #back-link {
     position: absolute;
-    top: 15px;
-    right: 15px;
+    top: calc(15px + env(safe-area-inset-top, 0px));
+    right: calc(15px + env(safe-area-inset-right, 0px));
     z-index: 50;
     background: rgba(255, 0, 170, 0.2);
     color: #05bdfa;
@@ -39,7 +46,7 @@ canvas { display:block; }
 
 #error-overlay {
     display:none; position:absolute; top:0; left:0; width:100%; height:100%;
-    background:rgba(7, 7, 32,0.85); backdrop-filter: blur(8px); z-index:100;
+    background:rgba(7, 7, 32,0.92); z-index:100;
     align-items:center; justify-content:center;
 }
 #error-overlay.active { display:flex; }
@@ -48,6 +55,7 @@ canvas { display:block; }
     padding:28px 36px; max-width:420px; width:90%; color:#f8edff;
     font-family:'Courier New',monospace; position:relative;
     box-shadow: 0 0 25px #ff00aa, inset 0 0 15px #a200ff;
+    max-height:86vh; max-height:86dvh; overflow-y:auto; box-sizing:border-box;
 }
 #error-box h2 { font-size:15px; font-weight:700; letter-spacing:2px; margin:0 0 12px;
     color: #05bdfa; text-shadow: 0 0 10px #05bdfa;
@@ -63,6 +71,15 @@ canvas { display:block; }
     box-shadow: 0 0 10px #ff00aa; transition: 0.2s;
 }
 #error-close:hover { background:rgba(255, 0, 170,0.4); box-shadow: 0 0 18px #ff00aa; }
+
+@media (max-width: 600px) {
+    #back-link { font-size:12px; padding:6px 12px; }
+    #error-box { padding:18px 18px; }
+    #error-box h2 { font-size:13px; letter-spacing:1px; }
+    #error-box p { font-size:12px; line-height:1.6; }
+    #error-box .value { font-size:11px; margin-left:4px; }
+    #error-close { padding:10px 16px; }
+}
 </style>
 </head>
 <body>
@@ -101,6 +118,12 @@ const ctx = canvas.getContext('2d');
 const overlay = document.getElementById('error-overlay');
 const closeBtn = document.getElementById('error-close');
 let width, height, t = 0;
+const IS_TOUCH = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+let S = 1;
+let B = 1;
+let DPR = 1;
+let MSG = 1;
+const sb = (v) => v * DPR * (IS_TOUCH ? 0.6 : 1);
 let clickCount = 0, shaking = false, shakeDuration = 0;
 let errorDone = false;
 let uraLevel = 0;
@@ -150,8 +173,18 @@ const rings = [
 ];
 
 function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    DPR = IS_TOUCH ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
+    canvas.width = Math.round(width * DPR);
+    canvas.height = Math.round(height * DPR);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const base = Math.min(width, height);
+    S = Math.max(0.5, Math.min(1, base / 760));
+    B = Math.max(0.72, S);
+    MSG = Math.max(0.62, Math.min(1, base / 700));
 }
 window.addEventListener('resize', resize);
 resize();
@@ -162,7 +195,7 @@ function drawGhost(x, y, w, color) {
     ctx.translate(x, y);
     if (uraLevel >= 8) ctx.rotate(Math.sin(t*3+x)*0.18*(uraLevel-7)*0.15);
     
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = sb(12);
     ctx.shadowColor = color;
     
     ctx.strokeStyle="#ffffff"; ctx.lineWidth=1.5; ctx.lineJoin="round";
@@ -185,8 +218,8 @@ function drawGhost(x, y, w, color) {
         ctx.lineWidth=2.5; ctx.strokeStyle="#070720"; ctx.stroke();
     } else {
         ctx.beginPath();
-        ctx.arc(-r*0.25,-r*0.15,2.5,0,Math.PI*2);
-        ctx.arc( r*0.25,-r*0.15,2.5,0,Math.PI*2);
+        ctx.arc(-r*0.25,-r*0.15,2.5*B,0,Math.PI*2);
+        ctx.arc( r*0.25,-r*0.15,2.5*B,0,Math.PI*2);
         ctx.fill();
     }
     ctx.restore();
@@ -200,7 +233,7 @@ function drawCandy(x, y, r, colors) {
         ctx.translate(Math.sin(t*8+x)*w, Math.cos(t*7+y)*w);
     }
     
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = sb(15);
     ctx.shadowColor = colors[0];
 
     let grad = ctx.createLinearGradient(-r, -r, r, r);
@@ -243,17 +276,23 @@ function drawUraMessages() {
         } else {
             alpha = 0.25;
         }
-        let px = m.x * width;
-        let py = m.y * height;
-        let margin = m.size * 4;
-        px = Math.max(margin, Math.min(width - margin, px));
-        py = Math.max(margin, Math.min(height - margin, py));
         ctx.save();
-        ctx.font = `${m.size}px 'Courier New', monospace`;
+        let fs = m.size * MSG;
+        ctx.font = `${fs}px 'Courier New', monospace`;
+        const tw = ctx.measureText(m.txt).width;
+        const maxW = width * 0.92;
+        if (tw > maxW) {
+            fs = fs * maxW / tw;
+            ctx.font = `${fs}px 'Courier New', monospace`;
+        }
+        const halfW = Math.min(width / 2, Math.min(tw, maxW) / 2 + 8);
+        const halfH = Math.min(height / 2, fs + 4);
+        let px = Math.max(halfW, Math.min(width - halfW, m.x * width));
+        let py = Math.max(halfH, Math.min(height - halfH, m.y * height));
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = sb(10);
         if (i === MAX_URA - 1 && isLateStageCurrent) {
             ctx.fillStyle = `rgba(255, 25, 0,${alpha})`;
             ctx.shadowColor = "#ff1900";
@@ -277,7 +316,8 @@ function getCandyBallPositions() {
         if (ring.type!=='candy') continue;
         for (let i=0;i<ring.count;i++) {
             let angle=(i/ring.count)*Math.PI*2+ring.dir*t*ring.speed;
-            balls.push({ x:cx+Math.cos(angle)*ring.orbitR, y:cy+Math.sin(angle)*ring.orbitR, r:ring.ballR });
+            let distort=uraLevel>=7 ? 1+Math.sin(t+i)*(uraLevel-6)*0.015 : 1;
+            balls.push({ x:cx+Math.cos(angle)*ring.orbitR*S*distort, y:cy+Math.sin(angle)*ring.orbitR*S*(2-distort), r:ring.ballR*B });
         }
     }
     return balls;
@@ -290,7 +330,8 @@ canvas.addEventListener('click', function(e) {
     let balls=getCandyBallPositions();
     for (let b of balls) {
         let dx=mx-b.x, dy=my-b.y;
-        if (dx*dx+dy*dy<=b.r*b.r) {
+        const hr = IS_TOUCH ? Math.max(b.r, 20) : b.r;
+        if (dx*dx+dy*dy<=hr*hr) {
             if (!errorDone) {
                 clickCount++;
                 if (clickCount>=3) triggerError();
@@ -340,10 +381,10 @@ function animate() {
         for (let i=0;i<ring.count;i++) {
             let angle=(i/ring.count)*Math.PI*2+ring.dir*t*ring.speed;
             let distort=uraLevel>=7 ? 1+Math.sin(t+i)*(uraLevel-6)*0.015 : 1;
-            let x=cx+Math.cos(angle)*ring.orbitR*distort;
-            let y=cy+Math.sin(angle)*ring.orbitR*(2-distort);
-            if(ring.type==='candy') drawCandy(x,y,ring.ballR,candyGradients[i%candyGradients.length]);
-            else drawGhost(x,y,ring.size,ghostColors[i%2]);
+            let x=cx+Math.cos(angle)*ring.orbitR*S*distort;
+            let y=cy+Math.sin(angle)*ring.orbitR*S*(2-distort);
+            if(ring.type==='candy') drawCandy(x,y,ring.ballR*B,candyGradients[i%candyGradients.length]);
+            else drawGhost(x,y,ring.size*B,ghostColors[i%2]);
         }
     }
 
