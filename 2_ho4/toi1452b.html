@@ -1209,6 +1209,39 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .to-top .finger { animation: none; }
 }
+.big-frame, .outer-container { --blue-w: 3px; }
+.big-frame::after,
+.outer-container::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border-width: var(--blue-w);
+  border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
+}
+@keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.big-frame::after,
+.outer-container::after {
+  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .big-frame::after,
+  .outer-container::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-frame::after,
+  .outer-container::after { animation: none !important; }
+}
+
+@keyframes momoBowaa {
+  from { filter: drop-shadow(0 0 5px rgba(255, 0, 170, .45)) drop-shadow(0 0 10px rgba(5, 189, 250, .2)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255, 0, 170, .95)) drop-shadow(0 0 26px rgba(5, 189, 250, .75)) drop-shadow(0 0 42px rgba(255, 0, 170, .45)); }
+}
+.page-back img:not(.is-pop) {
+  animation: momoBowaa 2.4s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+.page-back:hover img,
+.page-back:focus-visible img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .page-back img:not(.is-pop) { animation: none; }
+}
 </style>
 </head>
 
