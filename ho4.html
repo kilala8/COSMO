@@ -1160,6 +1160,18 @@ h1 {
   .big-frame::after,
   .outer-container::after { animation: none !important; }
 }
+@keyframes momoBowaa {
+  from { filter: drop-shadow(0 0 5px rgba(255, 0, 170, .45)) drop-shadow(0 0 10px rgba(5, 189, 250, .2)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255, 0, 170, .95)) drop-shadow(0 0 26px rgba(5, 189, 250, .75)) drop-shadow(0 0 42px rgba(255, 0, 170, .45)); }
+}
+.page-back img:not(.is-pop) {
+  animation: momoBowaa 2.4s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+.page-back:hover img,
+.page-back:focus-visible img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .page-back img:not(.is-pop) { animation: none; }
+}
 </style>
 </head>
 
