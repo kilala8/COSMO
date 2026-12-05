@@ -1339,6 +1339,51 @@ footer {
   .big-frame::after,
   .outer-container::after { animation: none !important; }
 }
+
+.nav-button.orb.tri-line { --blue-w: 4px; }
+.nav-button.orb.tri-line::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border: var(--blue-w) solid #05bdfa;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px #05bdfa,
+    0 0 14px 2px rgba(5, 189, 250, .7),
+    0 0 28px 4px rgba(5, 189, 250, .4),
+    inset 0 0 10px rgba(5, 189, 250, .3);
+  animation:
+    frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite,
+    orbBowaa 2.8s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+@keyframes orbBowaa {
+  from {
+    opacity: .65;
+    box-shadow:
+      0 0 3px #05bdfa,
+      0 0 9px 1px rgba(5, 189, 250, .55),
+      0 0 18px 2px rgba(5, 189, 250, .3),
+      inset 0 0 7px rgba(5, 189, 250, .2);
+  }
+  to {
+    opacity: 1;
+    box-shadow:
+      0 0 8px #05bdfa,
+      0 0 22px 4px rgba(5, 189, 250, .85),
+      0 0 44px 8px rgba(5, 189, 250, .5),
+      inset 0 0 14px rgba(5, 189, 250, .4);
+  }
+}
+@keyframes orbBowaaLite { from { opacity: .65; } to { opacity: 1; } }
+@media (hover: none), (pointer: coarse) {
+  .nav-button.orb.tri-line::after {
+    animation:
+      frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite,
+      orbBowaaLite 2.8s ease-in-out var(--sync-34, 0s) infinite alternate !important;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-button.orb.tri-line::after { animation: none !important; opacity: 1; }
+}
 </style>
 </head>
 
