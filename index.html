@@ -1195,7 +1195,6 @@ footer {
   .side-icon-img.is-pop { animation: none; }
 }
 
-/* ===== 丸ボタン + 周回ミニ土星 ===== */
 .nav-buttons.tri-nav {
   display: flex;
   justify-content: space-evenly;
@@ -1318,6 +1317,27 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .saturn-line::before { animation: none !important; }
+}
+
+.big-frame, .outer-container { --blue-w: 3px; }
+.big-frame::after,
+.outer-container::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border-width: var(--blue-w);
+  border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
+}
+@keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.big-frame::after,
+.outer-container::after {
+  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .big-frame::after,
+  .outer-container::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-frame::after,
+  .outer-container::after { animation: none !important; }
 }
 </style>
 </head>

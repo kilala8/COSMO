@@ -735,6 +735,12 @@ h1 {
 .door.is-today { animation: doorPulse 2.2s ease-in-out infinite alternate; }
 .door.is-big { grid-column: 1 / -1; aspect-ratio: auto; min-height: 96px; --c: #ff00aa; }
 .door.is-big .door-num { font-size: 2.4rem; }
+@media (min-width: 701px) {
+  .advent-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); container-type: inline-size; }
+  .door.is-tall { grid-row: span 2; aspect-ratio: auto; }
+  .door.is-wide, .door.is-big { grid-column: 3 / -1; aspect-ratio: auto; min-height: 104px; min-height: calc((100cqw - 84px) / 7); }
+  .door.is-wide .door-num, .door.is-big .door-num { font-size: 2.4rem; }
+}
 .door.is-shake { animation: doorShake .4s ease; }
 .door.is-pop { animation: fluffy-bounce .45s cubic-bezier(.175,.885,.32,1.275); }
 @keyframes doorPulse { from { box-shadow: 0 0 8px var(--c), inset 0 0 10px color-mix(in srgb, var(--c) 18%, transparent); } to { box-shadow: 0 0 24px var(--c), 0 0 42px var(--c), inset 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); } }
@@ -892,6 +898,46 @@ h1 {
 }
 .advent-share-wrap { margin: 0 0 26px; }
 .advent-share-wrap .site-share-area { margin-top: 0; }
+
+.big-frame { --blue-w: 3px; }
+.big-frame::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border-width: var(--blue-w);
+  border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
+}
+
+.advent-countdown { width: min(560px, 100%); margin: 0 auto 26px; padding: 14px 12px 16px; border: 2px solid #ff00aa; border-radius: 16px; background: rgba(18,10,40,.6); box-shadow: 0 0 14px #ff00aa80, inset 0 0 16px #a200ff33; }
+.advent-countdown[hidden] { display: none; }
+.cd-label { margin: 0 0 6px; color: var(--yellow); font-size: .95rem; font-weight: bold; letter-spacing: .08em; text-shadow: 0 0 10px #ff6f0066; }
+.cd-time { margin: 0; font-weight: 900; line-height: 1.3; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, #ff00aa, #ff6f00, #bfff5e, #05bdfa, #a200ff, #ff00aa); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 6px #ff00aa66); animation: mqFlow 4s linear infinite; }
+.cd-n { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+.cd-u { margin: 0 .35em 0 .08em; font-size: clamp(.8rem, 3vw, 1rem); }
+@media (prefers-reduced-motion: reduce) { .cd-time { animation: none; } }
+
+@keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.big-frame::after {
+  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .big-frame::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-frame::after { animation: none !important; }
+}
+
+.wave-ch { will-change: auto; }
+.frame-sparkles { border-radius: 0; }
+body.is-reading .sp,
+body.is-reading .wave-ch,
+body.is-reading .title-img,
+body.is-reading .hero-banner,
+body.is-reading .big-frame::before,
+body.is-reading .big-frame::after,
+body.is-reading #mycelium,
+body.is-reading #stars span,
+body.is-reading .mq-rb,
+body.is-reading .cd-time,
+body.is-reading .door.is-today { animation-play-state: paused !important; }
 </style>
 </head>
 
@@ -935,6 +981,11 @@ h1 {
 
     <p class="advent-sub sparkle-wrap" data-sparkle="text" id="adventSub" data-text="12/1〜12/25 毎日ひとつ扉が開き、&#10;役に立つか否か不明な情報が出ます( 👁️ _ 👁️ )✨">12/1〜12/25 毎日ひとつ扉が開き、<br>役に立つか否か不明な情報が出ます( 👁️ _ 👁️ )✨</p>
     <p class="advent-toast" id="adventToast" aria-live="polite"></p>
+
+    <div class="advent-countdown" id="adventCountdown" role="timer" hidden>
+      <p class="cd-label">🎄 クリスマスの扉がひらくまで</p>
+      <p class="cd-time" id="adventCdTime" aria-hidden="true"></p>
+    </div>
 
     <div class="advent-share-wrap">
       <div class="site-share-area">
@@ -1048,6 +1099,7 @@ const DOORS = [
     if (d.link) { elLink.href = d.link; elLink.hidden = false; } else { elLink.removeAttribute("href"); elLink.hidden = true; }
     lastFocus = btn;
     modal.classList.add("is-open");
+    document.body.classList.add("is-reading");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     elClose.focus({ preventScroll: true });
@@ -1058,6 +1110,7 @@ const DOORS = [
   }
   function closeModal() {
     modal.classList.remove("is-open");
+    document.body.classList.remove("is-reading");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus({ preventScroll: true });
@@ -1069,6 +1122,8 @@ const DOORS = [
     btn.type = "button";
     btn.className = "door";
     if (n === 25) btn.classList.add("is-big");
+    if (n === 22 || n === 23) btn.classList.add("is-tall");
+    if (n === 24) btn.classList.add("is-wide");
     const locked = n > today;
     if (locked) btn.classList.add("is-locked");
     if (n === today) btn.classList.add("is-today");
@@ -1096,6 +1151,46 @@ const DOORS = [
   });
 
   if (today > 0 && today <= 25) say("今日は12/" + today + "の扉が開いてるよ✨");
+
+
+  (function () {
+    const box = document.getElementById("adventCountdown");
+    const out = document.getElementById("adventCdTime");
+    if (!box || !out || q.get("test") === "all") return;
+    const start = new Date(ADVENT_YEAR, 11, 23, 0, 0, 0).getTime();
+    const target = new Date(ADVENT_YEAR, 11, 25, 0, 0, 0).getTime();
+    let offset = 0;
+    const dq = parseInt(q.get("day"), 10);
+    if (dq >= 0 && dq <= 99) offset = new Date(ADVENT_YEAR, 11, dq, 12, 0, 0).getTime() - Date.now();
+    const p2 = (n) => String(n).padStart(2, "0");
+    let timer = 0;
+    function tick() {
+      const now = Date.now() + offset;
+      if (now < start || now >= target) {
+        box.hidden = true;
+        if (timer) {
+          window.clearInterval(timer); timer = 0;
+          if (now >= target) {
+            say("🎄 メリークリスマス！25日の扉がひらいたよ");
+            if (!modal.classList.contains("is-open")) window.setTimeout(() => location.reload(), 1500);
+          }
+        }
+        return;
+      }
+      let s = Math.floor((target - now) / 1000);
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      out.innerHTML = '<span class="cd-n">' + d + '</span><span class="cd-u">日</span>'
+        + '<span class="cd-n">' + p2(h) + '</span><span class="cd-u">時間</span>'
+        + '<span class="cd-n">' + p2(m) + '</span><span class="cd-u">分</span>'
+        + '<span class="cd-n">' + p2(s) + '</span><span class="cd-u">秒</span>';
+      box.hidden = false;
+      box.setAttribute("aria-label", "クリスマスの扉がひらくまで あと" + d + "日" + h + "時間" + m + "分");
+    }
+    tick();
+    if (!box.hidden) timer = window.setInterval(tick, 1000);
+  })();
 
   elClose.addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
@@ -1338,7 +1433,7 @@ document.addEventListener("dragstart", (e) => {
   }
 
   function animate(now) {
-    if (document.hidden) { animationId = requestAnimationFrame(animate); return; }
+    if (document.hidden || document.body.classList.contains("is-reading")) { animationId = requestAnimationFrame(animate); return; }
     if (FRAME_MS && now - lastFrame < FRAME_MS) { animationId = requestAnimationFrame(animate); return; }
     if (!IS_TOUCH) STEP = Math.min(3, Math.max(1, (now - lastFrame) / 16.667));
     lastFrame = now || 0;
@@ -1388,7 +1483,7 @@ document.addEventListener("dragstart", (e) => {
   const container = document.getElementById("stars");
   const fragment = document.createDocumentFragment();
 
-  for (let i = 0; i < (window.matchMedia("(hover: none), (pointer: coarse)").matches ? 25 : 50); i++) {
+  for (let i = 0; i < (window.matchMedia("(hover: none), (pointer: coarse)").matches ? 18 : 36); i++) {
     const star = document.createElement("span");
 
     star.textContent = "✦";
@@ -1627,7 +1722,7 @@ document.addEventListener("click", (event) => {
     }
     layer.textContent = "";
     const area = frame.clientWidth * frame.clientHeight;
-    const n = Math.min(touch ? 80 : 180, Math.round(area / (touch ? 11000 : 9000)));
+    const n = Math.min(touch ? 56 : 120, Math.round(area / (touch ? 15000 : 12000)));
     for (let i = 0; i < n; i++) {
       const s = document.createElement("span");
       const star = Math.random() < 0.28;
@@ -1784,9 +1879,12 @@ document.addEventListener("click", (event) => {
     }
   }
 
-  let raf = 0, t0 = performance.now(), visible = true;
+  let raf = 0, t0 = performance.now(), visible = true, lastPlace = 0;
   function frame(now) {
-    place(((now - t0) / 1000 * SPEED) % P);
+    if (now - lastPlace >= 32 && !document.hidden && !document.body.classList.contains("is-reading")) {
+      lastPlace = now;
+      place(((now - t0) / 1000 * SPEED) % P);
+    }
     raf = requestAnimationFrame(frame);
   }
   function start() { if (!raf && visible && !reduce) raf = requestAnimationFrame(frame); }
