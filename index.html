@@ -1047,7 +1047,7 @@ footer {
   --pink-w: 2px;
   position: relative;
   min-height: 70px;
-  border: 1px solid #bfff5e;
+  border: 1px solid var(--frame-1, #bfff5e);
   font-size: 1.05rem;
 }
 
@@ -1060,13 +1060,13 @@ footer {
 
 .nav-button.tri-line::before {
   inset: calc(-1px - var(--tl-gap) - var(--pink-w));
-  border: var(--pink-w) solid #ff00aa;
+  border: var(--pink-w) solid var(--frame-2, #ff00aa);
   border-radius: calc(12px + var(--tl-gap) + var(--pink-w));
 }
 
 .nav-button.tri-line::after {
   inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
-  border: 1px solid #05bdfa;
+  border: 1px solid var(--frame-3, #05bdfa);
   border-radius: calc(13px + 2 * var(--tl-gap) + var(--pink-w));
 }
 
@@ -1319,7 +1319,7 @@ footer {
   .saturn-line::before { animation: none !important; }
 }
 
-.big-frame, .outer-container { --blue-w: 3px; }
+.big-frame, .outer-container { --blue-w: 2px; }
 .big-frame::after,
 .outer-container::after {
   inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
@@ -1340,16 +1340,20 @@ footer {
   .outer-container::after { animation: none !important; }
 }
 
-.nav-button.orb.tri-line { --blue-w: 4px; }
+.nav-buttons.tri-nav .nav-button.orb:nth-child(1) { --btn-color: #ff00aa; --frame-1: #05bdfa; --frame-2: #bfff5e; --frame-3: #ff6f00; }
+.nav-buttons.tri-nav .nav-button.orb:nth-child(2) { --btn-color: #a200ff; --frame-1: #ff00aa; --frame-2: #05bdfa; --frame-3: #bfff5e; }
+.nav-buttons.tri-nav .nav-button.orb:nth-child(3) { --btn-color: #bfff5e; --frame-1: #a200ff; --frame-2: #ff6f00; --frame-3: #05bdfa; }
+
+.nav-button.orb.tri-line { --blue-w: 2px; }
 .nav-button.orb.tri-line::after {
   inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
-  border: var(--blue-w) solid #05bdfa;
+  border: var(--blue-w) solid var(--frame-3, #05bdfa);
   border-radius: 50%;
   box-shadow:
-    0 0 5px #05bdfa,
-    0 0 14px 2px rgba(5, 189, 250, .7),
-    0 0 28px 4px rgba(5, 189, 250, .4),
-    inset 0 0 10px rgba(5, 189, 250, .3);
+    0 0 5px var(--frame-3, #05bdfa),
+    0 0 14px 2px color-mix(in srgb, var(--frame-3, #05bdfa) 70%, transparent),
+    0 0 28px 4px color-mix(in srgb, var(--frame-3, #05bdfa) 40%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--frame-3, #05bdfa) 30%, transparent);
   animation:
     frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite,
     orbBowaa 2.8s ease-in-out var(--sync-34, 0s) infinite alternate;
@@ -1358,21 +1362,20 @@ footer {
   from {
     opacity: .65;
     box-shadow:
-      0 0 3px #05bdfa,
-      0 0 9px 1px rgba(5, 189, 250, .55),
-      0 0 18px 2px rgba(5, 189, 250, .3),
-      inset 0 0 7px rgba(5, 189, 250, .2);
+      0 0 3px var(--frame-3, #05bdfa),
+      0 0 9px 1px color-mix(in srgb, var(--frame-3, #05bdfa) 55%, transparent),
+      0 0 18px 2px color-mix(in srgb, var(--frame-3, #05bdfa) 30%, transparent),
+      inset 0 0 7px color-mix(in srgb, var(--frame-3, #05bdfa) 20%, transparent);
   }
   to {
     opacity: 1;
     box-shadow:
-      0 0 8px #05bdfa,
-      0 0 22px 4px rgba(5, 189, 250, .85),
-      0 0 44px 8px rgba(5, 189, 250, .5),
-      inset 0 0 14px rgba(5, 189, 250, .4);
+      0 0 8px var(--frame-3, #05bdfa),
+      0 0 22px 4px color-mix(in srgb, var(--frame-3, #05bdfa) 85%, transparent),
+      0 0 44px 8px color-mix(in srgb, var(--frame-3, #05bdfa) 50%, transparent),
+      inset 0 0 14px color-mix(in srgb, var(--frame-3, #05bdfa) 40%, transparent);
   }
 }
-@keyframes orbBowaaLite { from { opacity: .65; } to { opacity: 1; } }
 @media (hover: none), (pointer: coarse) {
   .nav-button.orb.tri-line::after {
     animation:
@@ -1384,8 +1387,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .nav-button.orb.tri-line::after { animation: none !important; opacity: 1; }
 }
+@keyframes orbBowaaLite { from { opacity: .65; } to { opacity: 1; } }
 
-/* ---- きららのお家へようこそ：横一列・ふよふよ漂う・レインボー ---- */
 .intro-fuyo {
   --n: 36;
   margin: 14px auto 12px;
@@ -1412,7 +1415,6 @@ footer {
 }
 @keyframes fuyoHue { to { filter: hue-rotate(360deg); } }
 
-/* 🪐と🌎：くるくる回りながら、大きくなったり小さくなったり */
 .fuyo-emoji {
   display: inline-block;
   margin: 0 .26em;
