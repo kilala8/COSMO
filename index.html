@@ -1384,6 +1384,52 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .nav-button.orb.tri-line::after { animation: none !important; opacity: 1; }
 }
+
+/* ---- きららのお家へようこそ：横一列・ふよふよ漂う・レインボー ---- */
+.intro-fuyo {
+  --n: 36;
+  margin: 14px auto 12px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: clamp(.9rem, 4.6vw, 1.25rem);
+  font-weight: bold;
+  line-height: 1.9;
+  letter-spacing: .06em;
+}
+.fuyo-grp { display: inline-block; white-space: nowrap; }
+.fuyo-txt { display: inline-block; animation: fuyoHue 9s steps(60, end) var(--sync-8, 0s) infinite; }
+.fuyo-ch {
+  display: inline-block;
+  white-space: pre;
+  color: hsl(calc(320 + var(--i) * 330 / var(--n)) 100% 70%);
+  text-shadow: 0 0 6px currentColor, 0 0 14px color-mix(in srgb, currentColor 45%, transparent);
+  animation: fuyoWave 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+@keyframes fuyoWave {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes fuyoHue { to { filter: hue-rotate(360deg); } }
+
+/* 🪐と🌎：くるくる回りながら、大きくなったり小さくなったり */
+.fuyo-emoji {
+  display: inline-block;
+  margin: 0 .26em;
+  color: inherit;
+  text-shadow: 0 0 10px rgba(255, 255, 255, .45);
+  animation:
+    fuyoWave 2.8s ease-in-out infinite,
+    fuyoSpin 5s linear infinite,
+    fuyoPulse 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.11s), var(--e, 0s), var(--e, 0s);
+}
+.fuyo-emoji.is-second { animation-direction: normal, reverse, normal; }
+@keyframes fuyoSpin  { to { rotate: 360deg; } }
+@keyframes fuyoPulse { 0%, 100% { scale: .82; } 50% { scale: 1.38; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-fuyo, .fuyo-ch, .fuyo-txt, .fuyo-emoji { animation: none !important; }
+}
 </style>
 </head>
 
@@ -1416,9 +1462,9 @@ footer {
   </h1>
 </div>
 
-    <p class="intro" aria-label="きららのお家へようこそ。ゆっくりしていってください。">
-      <span class="kira-emoji" aria-hidden="true">🪐</span><span class="kira-text intro-text" aria-hidden="true">きららのお家へようこそ(´ᯅ`)</span><span class="kira-emoji" aria-hidden="true">🌎</span><br>
-      <span class="kira-text intro-text" aria-hidden="true">ゆっくりしていってください。</span>
+    <p class="intro intro-fuyo" id="introFuyo" aria-label="きららのお家へようこそ。ゆっくりしていってください。">
+      <span class="fuyo-grp" aria-hidden="true">🪐きららのお家へようこそ(´ᯅ`)</span>
+      <span class="fuyo-grp" aria-hidden="true">ゆっくりしていってください🌎</span>
     </p>
 
     <div class="icon-row advent-layout">
@@ -2375,6 +2421,41 @@ window.addEventListener("DOMContentLoaded", () => {
       if (img) img.classList.remove("is-pop");
     });
   });
+})();
+</script>
+
+<script>
+(() => {
+  const p = document.getElementById("introFuyo");
+  if (!p) return;
+  const groups = p.querySelectorAll(".fuyo-grp");
+  const split = (s) => (typeof Intl !== "undefined" && Intl.Segmenter)
+    ? Array.from(new Intl.Segmenter("ja", { granularity: "grapheme" }).segment(s), (x) => x.segment)
+    : Array.from(s);
+  const isEmoji = (s) => /\p{Extended_Pictographic}/u.test(s);
+  let n = 0, emojiCount = 0;
+  groups.forEach((g) => {
+    const chars = split(g.textContent);
+    g.textContent = "";
+    let txt = null;
+    chars.forEach((ch) => {
+      const sp = document.createElement("span");
+      sp.textContent = ch;
+      sp.style.setProperty("--i", n++);
+      if (isEmoji(ch)) {
+        sp.className = "fuyo-ch fuyo-emoji" + (emojiCount ? " is-second" : "");
+        if (emojiCount) sp.style.setProperty("--e", "-1.7s");
+        emojiCount++;
+        txt = null;
+        g.appendChild(sp);
+      } else {
+        sp.className = "fuyo-ch";
+        if (!txt) { txt = document.createElement("span"); txt.className = "fuyo-txt"; g.appendChild(txt); }
+        txt.appendChild(sp);
+      }
+    });
+  });
+  p.style.setProperty("--n", n);
 })();
 </script>
 </body>
