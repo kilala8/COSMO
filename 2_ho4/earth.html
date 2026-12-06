@@ -600,7 +600,16 @@ h1 {
 }
 
 .page-back img.is-pop {
-  animation: back-boyon 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: momo-boyon 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes momo-boyon {
+  0%   { transform: scale(1, 1); }
+  15%  { transform: scale(1.22, 0.78); }
+  35%  { transform: scale(0.86, 1.2); }
+  55%  { transform: scale(1.1, 0.92); }
+  75%  { transform: scale(0.97, 1.04); }
+  100% { transform: scale(1, 1); }
 }
 
 @keyframes back-boyon {
@@ -1874,6 +1883,36 @@ document.addEventListener("click", (event) => {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function playMomoBoyon() {
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      const ctx = window.__momoAudioCtx || (window.__momoAudioCtx = new AudioCtor());
+      if (ctx.state === "suspended") ctx.resume();
+
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(170, t);
+      osc.frequency.exponentialRampToValueAtTime(520, t + 0.09);
+      osc.frequency.exponentialRampToValueAtTime(230, t + 0.2);
+      osc.frequency.exponentialRampToValueAtTime(400, t + 0.3);
+      osc.frequency.exponentialRampToValueAtTime(260, t + 0.42);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.5);
+    } catch (e) {
+    }
+  }
+
   link.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const href = link.getAttribute("href");
@@ -1884,11 +1923,11 @@ document.addEventListener("click", (event) => {
     void img.offsetWidth;
     img.classList.add("is-pop");
 
-    if (window.playBounceSound) window.playBounceSound();
+    playMomoBoyon();
 
     setTimeout(() => {
       window.location.href = href;
-    }, 350);
+    }, 420);
   });
 })();
 
