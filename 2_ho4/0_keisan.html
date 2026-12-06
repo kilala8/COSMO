@@ -1246,6 +1246,39 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .hero-banner { animation: none !important; }
 }
+.big-frame, .outer-container { --blue-w: 3px; }
+.big-frame::after,
+.outer-container::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border-width: var(--blue-w);
+  border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
+}
+@keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.big-frame::after,
+.outer-container::after {
+  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .big-frame::after,
+  .outer-container::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-frame::after,
+  .outer-container::after { animation: none !important; }
+}
+
+@keyframes momoBowaa {
+  from { filter: drop-shadow(0 0 5px rgba(255, 0, 170, .45)) drop-shadow(0 0 10px rgba(5, 189, 250, .2)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255, 0, 170, .95)) drop-shadow(0 0 26px rgba(5, 189, 250, .75)) drop-shadow(0 0 42px rgba(255, 0, 170, .45)); }
+}
+.page-back img:not(.is-pop) {
+  animation: momoBowaa 2.4s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+.page-back:hover img,
+.page-back:focus-visible img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .page-back img:not(.is-pop) { animation: none; }
+}
 </style>
 </head>
 
@@ -1333,8 +1366,10 @@ h1 {
         </tbody>
       </table>
       <p>マイナスがつくと、「小さい数」になります。たとえば、<strong>5.8×10⁻⁵</strong>は、0.000058。10万分の5.8、という意味です。</p>
+      <p><strong>例：土星の環の「薄さ」</strong></p>
+      <p>環の広がりは約28万2,000 km ＝ <strong>2.82×10⁵ km</strong>。厚さは約10 m ＝ 0.01 km ＝ <strong>1×10⁻² km</strong>。広がりを厚さでわると、2.82×10⁵ ÷ 1×10⁻² ＝ 2.82×10⁷、つまり<strong>約2,800万倍</strong>です。厚さ0.1 mm のコピー用紙にたとえると、横幅が約2.8 km もある計算になります。</p>
       <p class="note">「×10²⁶」のように、右上の数字が大きいほど、桁が多いということです。右上の数字が1つ増えるごとに、10倍になります。</p>
-      <p class="note">出てくるページ：<a class="source-link" href="taiyo.html">太陽</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="uyscuti.html">UY Scuti</a>・<a class="source-link" href="kani.html">かにパルサー</a></p>
+      <p class="note">出てくるページ：<a class="source-link" href="taiyo.html">太陽</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="uyscuti.html">UY Scuti</a>・<a class="source-link" href="kani.html">かにパルサー</a>・<a class="source-link" href="dosei.html">土星</a></p>
 
       <h3 id="c2"><span class="num">2</span>「○倍」と「○％」の読み方</h3>
       <p>星がたりでは、<strong>太陽や地球を「1」にして、それと比べる</strong>書き方がよく出てきます。</p>
@@ -1353,7 +1388,11 @@ h1 {
       <p>まけまけの直径は約1,430km、地球は約12,742km です。1,430 ÷ 12,742 ＝ 約0.112。つまり、<strong>約11％</strong>です。冥王星（約2,377km）と比べると、1,430 ÷ 2,377 ＝ 約0.60。<strong>約6割</strong>になります。</p>
       <p><strong>例：プロキシマ・ケンタウリの質量は、地球の何倍？</strong></p>
       <p>質量は太陽の約12％（0.12倍）です。太陽の質量は地球の約33万倍なので、33万 × 0.12 ＝ 約4万倍。地球の<strong>約4万倍</strong>の重さです。</p>
-      <p class="note">出てくるページ：<a class="source-link" href="uyscuti.html">UY Scuti</a>・<a class="source-link" href="vycma.html">VYかにまよ</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="hd189733b.html">HD 189733 b</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a></p>
+      <p><strong>例：カッシーニの間隙は、水星とくらべてどのくらい？</strong></p>
+      <p>土星の環の「カッシーニの間隙」の幅は約4,800 km、水星の直径は約4,879 km です。4,800 ÷ 4,879 ＝ 約0.98。つまり、水星の直径の<strong>約98％</strong>、ほとんど同じ幅です。</p>
+      <p><strong>例：エンケの間隙は、キーラーの間隙の何倍？</strong></p>
+      <p>エンケの間隙の幅は約325 km、キーラーの間隙は約42 km です。325 ÷ 42 ＝ 約7.7。エンケの間隙のほうが、<strong>約7.7倍</strong>広い、ということです。</p>
+      <p class="note">出てくるページ：<a class="source-link" href="uyscuti.html">UY Scuti</a>・<a class="source-link" href="vycma.html">VYかにまよ</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="hd189733b.html">HD 189733 b</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a>・<a class="source-link" href="dosei.html">土星</a></p>
 
       <h3 id="c3"><span class="num">3</span>光が進む時間（距離 ÷ 光の速さ）</h3>
       <p>光の速さは、<strong>秒速約30万km</strong>です。距離が分かれば、光がかかる時間は、わり算で出せます。</p>
@@ -1368,8 +1407,10 @@ h1 {
       <p>1 AU が約500秒なので、8,200 × 500秒 ＝ 約410万秒。1日は86,400秒なので、410万 ÷ 86,400 ＝ 約47日です。A・Bのあいだは、光でも<strong>約47日</strong>かかる距離ということになります。</p>
       <p><strong>例：アルファ・ケンタウリ（約4.3光年）</strong></p>
       <p>1光年は、光が1年かけて進む距離です。だから、約4.3光年は、光でも<strong>約4.3年</strong>かかる距離です。太陽の光が地球に届くのは約8分20秒なので、ずいぶん遠いお隣さんです。</p>
+      <p><strong>例：土星（太陽から約14億3,200万 km）</strong></p>
+      <p>14億3,200万km ÷ 30万km/秒 ＝ 約4,770秒。60でわって約80分、つまり<strong>約1時間20分</strong>です。1 AU が約8分20秒で、土星は約9.6 AU なので、9.6 × 8分20秒 ＝ 約80分と、同じ答えになります。</p>
       <p class="note">「光年」は、<strong>光が1年で進む距離</strong>（約9.5兆km）のことです。時間ではなく、距離の単位です。</p>
-      <p class="note">出てくるページ：<a class="source-link" href="taiyo.html">太陽</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="ton618.html">TON 618</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a></p>
+      <p class="note">出てくるページ：<a class="source-link" href="taiyo.html">太陽</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="ton618.html">TON 618</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a>・<a class="source-link" href="dosei.html">土星</a></p>
 
       <h3 id="c4"><span class="num">4</span>星の表面を光が1周する時間（円周 ÷ 光の速さ）</h3>
       <p>星をぐるっと1周する長さ（円周）は、<strong>2 × π × 半径</strong>です。それを光の速さでわれば、光が1周する時間が出ます。</p>
@@ -1404,8 +1445,10 @@ h1 {
       <p>質量は約6.0×10²⁴ kg、体積は約1.08×10²¹ m³。わり算すると、約5,500 kg/m³、つまり<strong>約5.5 g/cm³</strong>です。</p>
       <p><strong>例：TOI-1452 b</strong></p>
       <p>質量は地球の約4.8倍で、体積は地球の約4.7倍です。だから、密度は地球の約 4.8 ÷ 4.7 ＝ 約1.02倍。5.5 × 1.02 ＝ <strong>約5.6 g/cm³</strong> になり、ページの値と合います。</p>
+      <p><strong>例：土星（水より軽い？）</strong></p>
+      <p>質量は地球の約95.2倍。体積は、地球の約760倍です（土星は自転で大きくつぶれた形なので、赤道の直径だけで 9.5³ と計算した約860倍より、小さくなります）。密度は地球の約 95.2 ÷ 760 ＝ 約0.125倍。5.5 × 0.125 ＝ <strong>約0.69 g/cm³</strong> になり、ページの約0.687と合います。水の約1より小さいので、水より軽い、ということです。</p>
       <p>密度が分かると、中身を考える手がかりになります。あのゴンゴンの約1.7 g/cm³ は、水より少し重いくらいです。岩石だけでは軽すぎるので、氷が多く混ざっていそうだ、と考えられています。</p>
-      <p class="note">出てくるページ：<a class="source-link" href="toi1452b.html">TOI-1452 b</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a></p>
+      <p class="note">出てくるページ：<a class="source-link" href="toi1452b.html">TOI-1452 b</a>・<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="dosei.html">土星</a></p>
 
       <h3 id="c8"><span class="num">8</span>表面重力（質量 ÷ 半径²）</h3>
       <p>惑星の表面で感じる重力は、<strong>質量が大きいほど強く</strong>、<strong>半径が大きいほど弱く</strong>なります。半径が大きいと、中心から表面までが遠くなるからです。</p>
@@ -1481,8 +1524,16 @@ h1 {
       <p>2つの星が回り合うときも、同じ形で考えられます。このとき M は、2つの星の質量の合計です。A（約1.08）と B（約0.9）で、M ＝ 約1.98。周期が約80年なので、軌道長半径³ ＝ 80² × 1.98 ＝ 6,400 × 1.98 ＝ 約12,700。3乗して12,700になる数は、約23です。2つの星は、<strong>約23 AU</strong>（天王星と海王星のあいだくらいの距離）をたもって回り合っている、と考えられます。ページには距離が載っていないので、周期から逆算した目安の値です。</p>
       <p><strong>例：プロキシマ・ケンタウリ（A・Bから約8,200 AU）</strong></p>
       <p>3つの星の質量の合計は、1.08 ＋ 0.9 ＋ 0.12 ＝ 約2.1。8,200³ ＝ 約5.5×10¹¹ を2.1でわると、約2.6×10¹¹。この平方根は約5.1×10⁵ なので、<strong>約51万年</strong>です。ページの「約55万年」と、だいたい同じです（軌道は円ではなく、8,200 AU も目安の値なので、少しずれます）。</p>
+      <p><strong>例：土星（太陽から約14億3,200万km ＝ 約9.57 AU）</strong></p>
+      <p>14億3,200万km ÷ 1億4,960万km ＝ 約9.57 AU。9.57³ ＝ 約876。この平方根は約29.6。<strong>約29.6年</strong>で、ページの「約29.45年」と、0.5%ほどのずれです。</p>
+      <p><strong>例：パン（土星から約13万4,000 km を回る衛星）</strong></p>
+      <p>衛星が惑星のまわりを回るときも、同じ形で考えられます。M は、中心にある惑星の質量です。土星の質量は地球の約95.2倍で、太陽は地球の約33万倍なので、M ＝ 95.2 ÷ 33万 ＝ 約0.00029。軌道長半径は、13万4,000 km ÷ 1億4,960万km ＝ 約0.0009 AU。0.0009³ ＝ 約7.3×10⁻¹⁰ を、0.00029でわって、約2.5×10⁻⁶。この平方根は約0.00158年で、1年は約8,766時間なので、<strong>約13.9時間</strong>です。ページの「約13.8時間」と、ほぼ同じです。</p>
+      <p><strong>例：ダフニス（土星から約13万6,500 km を回る衛星）</strong></p>
+      <p>キーラーの間隙を回る衛星ダフニスも、パンと同じ形で計算できます。M ＝ 約0.00029（土星）。軌道長半径は、13万6,500 km ÷ 1億4,960万km ＝ 約0.00091 AU。0.00091³ ＝ 約7.5×10⁻¹⁰ を、0.00029でわって、約2.6×10⁻⁶。この平方根は約0.0016年で、<strong>約14時間</strong>です。パンより少し外側なので、公転周期も、少しだけ長くなります。</p>
+      <p><strong>例：カッシーニの間隙の粒子と、衛星ミマス（2:1の共鳴）</strong></p>
+      <p>同じ土星のまわりを回るなら、M は同じです。周期² ＝ 軌道長半径³ から、<strong>周期は、軌道半径の1.5乗に比例</strong>します。パンは、土星の中心から13万4,000 km で、周期が約13.8時間です。カッシーニの間隙のあたり（約11万8,000 km）は、118,000 ÷ 134,000 ＝ 約0.88。0.88の1.5乗は、0.88 × √0.88 ＝ 約0.83。13.8 × 0.83 ＝ <strong>約11.4時間</strong>です。ミマスの公転周期は約22.6時間で、その半分は約11.3時間。ほぼ一致します。つまり、この隙間の粒子が土星を2周するあいだに、ミマスが1周する、という「2:1の共鳴」の関係が、計算でも確かめられます。</p>
       <p class="note">この簡単な形は、「太陽のまわり」で、「年と AU」を使うときの話です。</p>
-      <p class="note">出てくるページ：<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="tauceti_e.html">タウ・セチ e</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a></p>
+      <p class="note">出てくるページ：<a class="source-link" href="gonggong.html">あのゴンゴン</a>・<a class="source-link" href="makemake.html">まけまけ</a>・<a class="source-link" href="tauceti_e.html">タウ・セチ e</a>・<a class="source-link" href="alphacentauri.html">アルファ・ケンタウリ</a>・<a class="source-link" href="dosei.html">土星</a></p>
 
       <h3 id="c14"><span class="num">14</span>質量放出の量</h3>
       <p>星が手放すガスの量は、「1年あたり、太陽質量の何倍か」で表されます。これを、身近な単位に直してみましょう。</p>

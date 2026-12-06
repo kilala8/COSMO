@@ -1120,6 +1120,39 @@ dl.terms .term:last-child > dd { border-bottom: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-banner { animation: none !important; }
 }
+.big-frame, .outer-container { --blue-w: 3px; }
+.big-frame::after,
+.outer-container::after {
+  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  border-width: var(--blue-w);
+  border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
+}
+@keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.big-frame::after,
+.outer-container::after {
+  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .big-frame::after,
+  .outer-container::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-frame::after,
+  .outer-container::after { animation: none !important; }
+}
+
+@keyframes momoBowaa {
+  from { filter: drop-shadow(0 0 5px rgba(255, 0, 170, .45)) drop-shadow(0 0 10px rgba(5, 189, 250, .2)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255, 0, 170, .95)) drop-shadow(0 0 26px rgba(5, 189, 250, .75)) drop-shadow(0 0 42px rgba(255, 0, 170, .45)); }
+}
+.page-back img:not(.is-pop) {
+  animation: momoBowaa 2.4s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+.page-back:hover img,
+.page-back:focus-visible img { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .page-back img:not(.is-pop) { animation: none; }
+}
 </style>
 </head>
 
@@ -1221,7 +1254,7 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="衛星" data-s="衛星 えいせい moon (satellite) 惑星や準惑星などの、まわりを回る天体です。月は地球の衛星。まけまけの「mk2」のように、とても小さくて暗いものもあります。" data-en="Moon (satellite)" data-aja="衛星">
             <dt>衛星<span class="ja">（えいせい）</span><span class="en">Moon (satellite)</span></dt>
-            <dd>惑星や<a class="xref" href="#準惑星">準惑星</a>などの、まわりを回る天体です。月は地球の衛星。まけまけの「MK2」のように、とても小さくて暗いものもあります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="earth.html">地球</a></span></dd>
+            <dd>惑星や<a class="xref" href="#準惑星">準惑星</a>などの、まわりを回る天体です。月は地球の衛星。まけまけの「MK2」のように、とても小さくて暗いものもあります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="earth.html">地球</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="ESPRESSO" data-s="espresso えすぷれっそ espresso よーろっぱ南天天文台(eso)の、ちりにある超大型望遠鏡(vlt)に取りつけられた、超高精度の分光器です。視線速度を、秒速10cm級の精度で測ることをめざして作られました。" data-en="ESPRESSO" data-aja="ESPRESSO">
             <dt>ESPRESSO<span class="en">ESPRESSO</span></dt>
@@ -1238,6 +1271,10 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           <div class="term" id="エルグ" data-s="えるぐ(erg) えるぐ erg えねるぎーの単位のひとつで、1 erg = 1000万分の1じゅーるです。「erg/s」は1秒あたりのえねるぎー、つまり出力を表します。太陽の光度は、約3.8×1033 erg/s です。" data-en="Erg" data-aja="エルグ（erg）">
             <dt>エルグ（erg）<span class="en">Erg</span></dt>
             <dd>エネルギーの単位のひとつで、<strong>1 erg ＝ 1000万分の1ジュール</strong>です。「erg/s」は1秒あたりのエネルギー、つまり出力を表します。太陽の<a class="xref" href="#太陽光度">光度</a>は、約3.8×10<sup>33</sup> erg/s です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="kani.html">かにパルサー</a></span></dd>
+          </div>
+          <div class="term" id="エンケの間隙" data-s="えんけの間隙 えんけのかんげき encke gap 土星のa環の中にある、幅約325 kmの隙間です。小さな衛星ぱんがこの中を公転していて、ぱんの重力で、隙間が保たれています。" data-en="Encke Gap" data-aja="エンケの間隙">
+            <dt>エンケの間隙<span class="ja">（えんけのかんげき）</span><span class="en">Encke Gap</span></dt>
+            <dd>土星のA環の中にある、幅約325 kmの隙間です。小さな衛星パンがこの中を公転していて、パンの重力で、隙間が保たれています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="遠日点" data-s="遠日点 えんじつてん aphelion 太陽のまわりを楕円で回る天体が、太陽からいちばん遠ざかる地点(またはその距離)です。ごんごんの遠日点は約100 au(約150億km)で、冥王星の遠日点(約49 au)の約2倍です。 まけまけの遠日点は、約52.8 auです。" data-en="Aphelion" data-aja="遠日点">
             <dt>遠日点<span class="ja">（えんじつてん）</span><span class="en">Aphelion</span></dt>
@@ -1272,6 +1309,14 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           <div class="term" id="角運動量保存の法則" data-s="角運動量保存の法則 かくうんどうりょうほぞんのほうそく conservation of angular momentum 回っているものは、外から力を受けなければ、回る勢いの量(角運動量)が変わらない、という物理の法則です。ふぃぎゅあすけーとの選手が腕を縮めると回転が速くなるのは、この法則によります。星の中心がつぶれて小さくなると、自転がとても速くなります。" data-en="Conservation of angular momentum" data-aja="角運動量保存の法則">
             <dt>角運動量保存の法則<span class="ja">（かくうんどうりょうほぞんのほうそく）</span><span class="en">Conservation of angular momentum</span></dt>
             <dd>回っているものは、外から力を受けなければ、回る勢いの量（角運動量）が変わらない、という物理の法則です。フィギュアスケートの選手が腕を縮めると回転が速くなるのは、この法則によります。星の中心がつぶれて小さくなると、<a class="xref" href="#自転">自転</a>がとても速くなります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="kani.html">かにパルサー</a></span></dd>
+          </div>
+          <div class="term" id="カッシーニ探査機" data-s="かっしーに探査機 かっしーにたんさき cassini nasaの土星探査機です。1997年に打ち上げられ、2004年に土星へ到着しました。2017年まで土星のまわりを回りながら、環や衛星、大気などを観測しました。" data-en="Cassini" data-aja="カッシーニ探査機">
+            <dt>カッシーニ探査機<span class="ja">（かっしーにたんさき）</span><span class="en">Cassini</span></dt>
+            <dd>NASAの土星探査機です。1997年に打ち上げられ、2004年に土星へ到着しました。2017年まで土星のまわりを回りながら、環や衛星、大気などを観測しました。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
+          </div>
+          <div class="term" id="カッシーニの間隙" data-s="かっしーにの間隙 かっしーにのかんげき cassini division 土星のa環とb環のあいだにある、幅約4,800 kmの大きな隙間です。水星の直径とほぼ同じ幅です。土星の環は、切れ目のない一枚の板ではなく、こうした隙間のある構造をしています。隙間のあたりの粒子は、衛星みますと2:1の軌道共鳴の関係にあり、みますが隙間をつくった主な原因と考えられています。" data-en="Cassini Division" data-aja="カッシーニの間隙">
+            <dt>カッシーニの間隙<span class="ja">（かっしーにのかんげき）</span><span class="en">Cassini Division</span></dt>
+            <dd>土星のA環とB環のあいだにある、幅約4,800 kmの大きな隙間です。水星の直径とほぼ同じ幅です。土星の環は、切れ目のない一枚の板ではなく、こうした隙間のある構造をしています。隙間のあたりの粒子は、衛星<a class="xref" href="#ミマス">ミマス</a>と2:1の<a class="xref" href="#軌道共鳴">軌道共鳴</a>の関係にあり、ミマスが隙間をつくった主な原因と考えられています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="褐色矮星" data-s="褐色矮星 かっしょくわいせい brown dwarf 恒星と惑星の、あいだくらいの重さの天体です。水素の核融合を安定して続けるには軽すぎるので、恒星のようには輝けず、暗くて低温です。" data-en="Brown dwarf" data-aja="褐色矮星">
             <dt>褐色矮星<span class="ja">（かっしょくわいせい）</span><span class="en">Brown dwarf</span></dt>
@@ -1321,13 +1366,17 @@ dl.terms .term:last-child > dd { border-bottom: none; }
             <dt>ガンマ線<span class="ja">（がんません）</span><span class="en">Gamma ray</span></dt>
             <dd><a class="xref" href="#電磁波">電磁波</a>のなかで、もっとも高いエネルギーを持つなかまです。目には見えません。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="kani.html">かにパルサー</a></span></dd>
           </div>
+          <div class="term" id="キーラーの間隙" data-s="きーらーの間隙 きーらーのかんげき keeler gap 土星のa環の外側のふちの近くにある、幅約42 kmの細い隙間です。小さな衛星だふにすがこの中を公転していて、だふにすの重力で、隙間が保たれています。名前は、天文学者のじぇーむず・きーらーにちなむといわれています。" data-en="Keeler Gap" data-aja="キーラーの間隙">
+            <dt>キーラーの間隙<span class="ja">（きーらーのかんげき）</span><span class="en">Keeler Gap</span></dt>
+            <dd>土星のA環の外側のふちの近くにある、幅約42 kmの細い隙間です。小さな衛星<a class="xref" href="#ダフニス">ダフニス</a>がこの中を公転していて、ダフニスの重力で、隙間が保たれています。名前は、天文学者のジェームズ・キーラーにちなむといわれています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
+          </div>
           <div class="term" id="輝線" data-s="輝線 きせん emission line 星や星雲の光を虹のように分けたとき(すぺくとる)に、特定の色だけが明るく強く見える線のことです。光っている原子の種類で色が決まるので、その星に何がふくまれているかを知る手がかりになります。" data-en="Emission line" data-aja="輝線">
             <dt>輝線<span class="ja">（きせん）</span><span class="en">Emission line</span></dt>
             <dd>星や星雲の光を虹のように分けたとき（スペクトル）に、特定の色だけが明るく強く見える線のことです。光っている原子の種類で色が決まるので、その星に何がふくまれているかを知る手がかりになります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="wr102.html">WR 102</a></span></dd>
           </div>
           <div class="term" id="軌道共鳴" data-s="軌道共鳴 きどうきょうめい orbital resonance 2つの天体の公転周期が、簡単な整数の比になっている関係のことです。ごんごんと海王星は「3:10」の関係にあるとされていて、海王星が太陽を10周する間に、ごんごんがおよそ3周します。決まったたいみんぐでおたがいに重力を及ぼし合うので、軌道に影響が出ます。" data-en="Orbital resonance" data-aja="軌道共鳴">
             <dt>軌道共鳴<span class="ja">（きどうきょうめい）</span><span class="en">Orbital resonance</span></dt>
-            <dd>2つの天体の<a class="xref" href="#公転周期">公転周期</a>が、簡単な整数の比になっている関係のことです。ゴンゴンと海王星は「3：10」の関係にあるとされていて、海王星が太陽を10周する間に、ゴンゴンがおよそ3周します。決まったタイミングでおたがいに重力を及ぼし合うので、軌道に影響が出ます。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="gonggong.html">あのゴンゴン</a></span></dd>
+            <dd>2つの天体の<a class="xref" href="#公転周期">公転周期</a>が、簡単な整数の比になっている関係のことです。ゴンゴンと海王星は「3：10」の関係にあるとされていて、海王星が太陽を10周する間に、ゴンゴンがおよそ3周します。決まったタイミングでおたがいに重力を及ぼし合うので、軌道に影響が出ます。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="軌道傾斜角" data-s="軌道傾斜角 きどうけいしゃかく orbital inclination 軌道の面が、基準になる面に対して何度傾いているかを表す角度です。ふつうは黄道面(地球が太陽のまわりを回る軌道の平面)を基準にします。ごんごんは約31°も傾いていて、惑星たちと比べると、かなり大きく傾いた軌道です。" data-en="Orbital inclination" data-aja="軌道傾斜角">
             <dt>軌道傾斜角<span class="ja">（きどうけいしゃかく）</span><span class="en">Orbital inclination</span></dt>
@@ -1351,7 +1400,7 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="巨大ガス惑星" data-s="巨大がす惑星 きょだいがすわくせい gas giant 木星のように、おもに水素やへりうむなどのがすでできた、大きな惑星です。岩石でできた固い地面はありません。" data-en="Gas giant" data-aja="巨大ガス惑星">
             <dt>巨大ガス惑星<span class="ja">（きょだいがすわくせい）</span><span class="en">Gas giant</span></dt>
-            <dd>木星のように、おもに水素やヘリウムなどのガスでできた、大きな惑星です。岩石でできた固い地面はありません。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a></span></dd>
+            <dd>木星のように、おもに水素やヘリウムなどのガスでできた、大きな惑星です。岩石でできた固い地面はありません。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="巨大パルス" data-s="巨大ぱるす きょだいぱるす giant pulse ふつうのぱるすよりも、ずっと強く出る、短い電波のぱるすです。かにぱるさーで有名で、ぱるさーの中で粒子がどう加速されているのかを調べる手がかりになります。" data-en="Giant pulse" data-aja="巨大パルス">
             <dt>巨大パルス<span class="ja">（きょだいぱるす）</span><span class="en">Giant pulse</span></dt>
@@ -1439,11 +1488,11 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="公転" data-s="公転 こうてん revolution (orbit) 天体が、ほかの天体のまわりを回ることです。惑星が主星のまわりを回るのも、太陽系が銀河の中心のまわりを回るのも公転です。" data-en="Revolution (orbit)" data-aja="公転">
             <dt>公転<span class="ja">（こうてん）</span><span class="en">Revolution (orbit)</span></dt>
-            <dd>天体が、ほかの天体のまわりを回ることです。惑星が主星のまわりを回るのも、太陽系が銀河の中心のまわりを回るのも公転です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="ton618.html">TON 618</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="earth.html">地球</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a></span></dd>
+            <dd>天体が、ほかの天体のまわりを回ることです。惑星が主星のまわりを回るのも、太陽系が銀河の中心のまわりを回るのも公転です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="ton618.html">TON 618</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="earth.html">地球</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="公転周期" data-s="公転周期 こうてんしゅうき orbital period 公転で、ぐるっと一周するのにかかる時間のことです。惑星にとっての「1年」の長さです。地球は約365日、hd 189733 b は約2.22日、toi-1452 b は約11.06日です。 まけまけは約305年、ごんごんは約547年です。" data-en="Orbital period" data-aja="公転周期">
             <dt>公転周期<span class="ja">（こうてんしゅうき）</span><span class="en">Orbital period</span></dt>
-            <dd><a class="xref" href="#公転">公転</a>で、ぐるっと一周するのにかかる時間のことです。惑星にとっての「1年」の長さです。地球は約365日、HD 189733 b は約2.22日、TOI-1452 b は約11.06日です。まけまけは約305年、ゴンゴンは約547年です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a></span></dd>
+            <dd><a class="xref" href="#公転">公転</a>で、ぐるっと一周するのにかかる時間のことです。惑星にとっての「1年」の長さです。地球は約365日、HD 189733 b は約2.22日、TOI-1452 b は約11.06日です。まけまけは約305年、ゴンゴンは約547年です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="光度" data-s="光度 こうど luminosity 天体が、1秒間に出している光のえねるぎーの量です。天体の「本当の明るさ」にあたり、地球からの距離は関係しません。ton 618 は約140兆個分の太陽に相当する光度をもつとされています。地球から見たときの明るさは見かけの等級で表します。" data-en="Luminosity" data-aja="光度">
             <dt>光度<span class="ja">（こうど）</span><span class="en">Luminosity</span></dt>
@@ -1511,6 +1560,10 @@ dl.terms .term:last-child > dd { border-bottom: none; }
             <dt>散乱円盤天体<span class="ja">（さんらんえんばんてんたい）</span><span class="en">Scattered disc object (SDO)</span></dt>
             <dd><a class="xref" href="#太陽系外縁天体">太陽系外縁天体</a>のうち、海王星の重力の影響で軌道が大きく乱された（散らばった）と考えられているグループです。軌道が細長く、大きく傾いたものが多いのが特徴で、ゴンゴンもこの仲間に分類されています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="gonggong.html">あのゴンゴン</a></span></dd>
           </div>
+          <div class="term" id="ジェット気流" data-s="じぇっと気流 じぇっときりゅう jet stream 大気の中を、帯のように細く、速く流れる強い風のことです。土星の北極のまわりには、六角形に流れるじぇっと気流があります。" data-en="Jet stream" data-aja="ジェット気流">
+            <dt>ジェット気流<span class="ja">（じぇっときりゅう）</span><span class="en">Jet stream</span></dt>
+            <dd>大気の中を、帯のように細く、速く流れる強い風のことです。土星の北極のまわりには、六角形に流れるジェット気流があります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
+          </div>
           <div class="term" id="質量欠損" data-s="質量欠損 しつりょうけっそん mass defect 核融合のあとで、できた原子核の質量が、もとの粒の合計より、わずかに軽くなることです。減った分が、えねるぎーに変わります。" data-en="Mass defect" data-aja="質量欠損">
             <dt>質量欠損<span class="ja">（しつりょうけっそん）</span><span class="en">Mass defect</span></dt>
             <dd>核融合のあとで、できた原子核の質量が、もとの粒の合計より、わずかに軽くなることです。減った分が、エネルギーに変わります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="taiyo.html">太陽</a></span></dd>
@@ -1553,7 +1606,7 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="自転" data-s="自転 じてん rotation 天体が、自分自身の軸を中心にくるくる回ることです。地球では、自転によって昼と夜が入れかわります。" data-en="Rotation" data-aja="自転">
             <dt>自転<span class="ja">（じてん）</span><span class="en">Rotation</span></dt>
-            <dd>天体が、自分自身の軸を中心にくるくる回ることです。地球では、自転によって昼と夜が入れかわります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="kani.html">かにパルサー</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="earth.html">地球</a></span></dd>
+            <dd>天体が、自分自身の軸を中心にくるくる回ることです。地球では、自転によって昼と夜が入れかわります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="hd189733b.html">HD 189733 b</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="kani.html">かにパルサー</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="earth.html">地球</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="磁場" data-s="磁場 じば magnetic field 磁石のまわりに広がる、磁力がはたらく空間のことです。中性子星は、地球とは比べものにならないほど強い磁場を持っていて、ぱるさーの電磁波や、粒子の加速に関係しています。" data-en="Magnetic field" data-aja="磁場">
             <dt>磁場<span class="ja">（じば）</span><span class="en">Magnetic field</span></dt>
@@ -1705,9 +1758,17 @@ dl.terms .term:last-child > dd { border-bottom: none; }
             <dt>ダスト（宇宙塵）<span class="ja">（だすと）</span><span class="en">Dust</span></dt>
             <dd>宇宙にただよう、ごく小さな固体の粒（塵）のことです。星から放出されたガスが冷えると、塵になることがあります。塵は、星の光を遮ったり、反射・散乱させたりします。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="vycma.html">VYかにまよ</a></span></dd>
           </div>
+          <div class="term" id="ダフニス" data-s="だふにす だふにす daphnis 土星のa環の「きーらーの間隙」を公転する、直径約8 kmの小さな衛星です。かっしーに探査機の画像から見つかりました。重力で、隙間のふちの粒子を揺らして、波のような模様をつくります。" data-en="Daphnis" data-aja="ダフニス">
+            <dt>ダフニス<span class="ja">（だふにす）</span><span class="en">Daphnis</span></dt>
+            <dd>土星のA環の「<a class="xref" href="#キーラーの間隙">キーラーの間隙</a>」を公転する、直径約8 kmの小さな衛星です。カッシーニ探査機の画像から見つかりました。重力で、隙間のふちの粒子を揺らして、波のような模様をつくります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
+          </div>
           <div class="term" id="WO型" data-s="wo型 だぶりゅーおーがた wo-type star (oxygen sequence) うぉるふ・らいえ星の中でも、酸素の輝線が強く見える、とても珍しいたいぷです。天の川銀河で知られているのは、ほんの数個だけ。恒星の進化の、最終段階に近い星だと考えられています。" data-en="WO-type star (oxygen sequence)" data-aja="ダブリューオーがた">
             <dt>WO型<span class="ja">（だぶりゅーおーがた）</span><span class="en">WO-type star (oxygen sequence)</span></dt>
             <dd><a class="xref" href="#ウォルフ・ライエ星">ウォルフ・ライエ星</a>の中でも、酸素の<a class="xref" href="#輝線">輝線</a>が強く見える、とても珍しいタイプです。天の川銀河で知られているのは、ほんの数個だけ。<a class="xref" href="#恒星の進化">恒星の進化</a>の、最終段階に近い星だと考えられています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="wr102.html">WR 102</a></span></dd>
+          </div>
+          <div class="term" id="地下海" data-s="地下海 ちかかい subsurface ocean 天体の表面の下、氷などの殻の下に広がる、液体の水の海のことです。土星の衛星えんけらどぅすには、地下に海があると考えられています。" data-en="Subsurface ocean" data-aja="地下海">
+            <dt>地下海<span class="ja">（ちかかい）</span><span class="en">Subsurface ocean</span></dt>
+            <dd>天体の表面の下、氷などの殻の下に広がる、液体の水の海のことです。土星の衛星エンケラドゥスには、地下に海があると考えられています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="中性子星" data-s="中性子星 ちゅうせいしせい neutron star 大きな星が超新星爆発を起こしたあとに残る、とても小さくて、とても重い天体です。中心部がぎゅうっとつぶれて、ほとんど中性子という粒だけでできた状態になっています。直径は20km前後ですが、質量は太陽の1〜2倍ほどもあります。" data-en="Neutron star" data-aja="中性子星">
             <dt>中性子星<span class="ja">（ちゅうせいしせい）</span><span class="en">Neutron star</span></dt>
@@ -1747,7 +1808,7 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="天文単位" data-s="au(天文単位) てんもんたんい au (astronomical unit) 太陽系の天体までの距離を表すための単位です。1 au = 地球と太陽の平均距離(約1億5000万km)。たとえば海王星は、太陽から約30 auのところを回っています。" data-en="AU (astronomical unit)" data-aja="天文単位">
             <dt>AU（天文単位）<span class="ja">（てんもんたんい）</span><span class="en">AU (astronomical unit)</span></dt>
-            <dd>太陽系の天体までの距離を表すための単位です。<strong>1 AU ＝ 地球と太陽の平均距離（<span style="white-space: nowrap;">約1億5000万km</span>）</strong>。たとえば海王星は、太陽から約30 AUのところを回っています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="ton618.html">TON 618</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="vycma.html">VYかにまよ</a><a class="src-chip" href="uyscuti.html">UY Scuti</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a></span></dd>
+            <dd>太陽系の天体までの距離を表すための単位です。<strong>1 AU ＝ 地球と太陽の平均距離（<span style="white-space: nowrap;">約1億5000万km</span>）</strong>。たとえば海王星は、太陽から約30 AUのところを回っています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="ton618.html">TON 618</a><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="vycma.html">VYかにまよ</a><a class="src-chip" href="uyscuti.html">UY Scuti</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="gj504b.html">GJ 504 b</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="デブリ円盤" data-s="でぶり円盤 でぶりえんばん debris disk 惑星ができたあとに残った、細かい塵や岩石、氷などが、星のまわりを回っている円盤です。惑星系ができて、変わってきた歴史を調べる手がかりになります。たう・せちのまわりにも、見つかっています。" data-en="Debris disk" data-aja="デブリ円盤">
             <dt>デブリ円盤<span class="ja">（でぶりえんばん）</span><span class="en">Debris disk</span></dt>
@@ -1863,11 +1924,15 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           </div>
           <div class="term" id="平均密度" data-s="平均密度 へいきんみつど mean density 天体の質量を、体積でわった値です。単位は g/cm3 などで表します。惑星の半径と質量がわかると計算できて、中身が岩石中心なのか、水などの軽い物質が多いのかを考える手がかりになります。" data-en="Mean density" data-aja="平均密度">
             <dt>平均密度<span class="ja">（へいきんみつど）</span><span class="en">Mean density</span></dt>
-            <dd>天体の質量を、体積でわった値です。単位は g/cm³ などで表します。惑星の半径と質量がわかると計算できて、中身が岩石中心なのか、水などの軽い物質が多いのかを考える手がかりになります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="earth.html">地球</a></span></dd>
+            <dd>天体の質量を、体積でわった値です。単位は g/cm³ などで表します。惑星の半径と質量がわかると計算できて、中身が岩石中心なのか、水などの軽い物質が多いのかを考える手がかりになります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="toi1452b.html">TOI-1452 b</a><a class="src-chip" href="gonggong.html">あのゴンゴン</a><a class="src-chip" href="taiyo.html">太陽</a><a class="src-chip" href="earth.html">地球</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="平衡温度" data-s="平衡温度 へいこうおんど equilibrium temperature 惑星が主星から受け取るえねるぎーと、宇宙へ放出するえねるぎーのつり合いから計算した温度です。大気の温室効果などは含まないので、実際の表面温度とは別の数字です。" data-en="Equilibrium temperature" data-aja="平衡温度">
             <dt>平衡温度<span class="ja">（へいこうおんど）</span><span class="en">Equilibrium temperature</span></dt>
             <dd>惑星が主星から受け取るエネルギーと、宇宙へ放出するエネルギーのつり合いから計算した温度です。大気の<a class="xref" href="#温室効果">温室効果</a>などは含まないので、<strong>実際の表面温度とは別の数字</strong>です。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="toi1452b.html">TOI-1452 b</a></span></dd>
+          </div>
+          <div class="term" id="ヘキサゴン" data-s="へきさごん へきさごん hexagon 土星の北極をとりまく、六角形のじぇっと気流のことです。直径は約3万km、風の速さは約時速322 kmで、中央には巨大な嵐があります。1980年代にぼいじゃー探査機が見つけ、かっしーに探査機が詳しく観測しました。" data-en="Hexagon" data-aja="ヘキサゴン">
+            <dt>ヘキサゴン<span class="ja">（へきさごん）</span><span class="en">Hexagon</span></dt>
+            <dd>土星の北極をとりまく、六角形のジェット気流のことです。直径は約3万km、風の速さは約時速322 kmで、中央には巨大な嵐があります。1980年代にボイジャー探査機が見つけ、カッシーニ探査機が詳しく観測しました。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="ヘリウム燃焼" data-s="へりうむ燃焼 へりうむねんしょう helium burning 星の中心で、へりうむの原子核が核融合して、炭素や酸素ができる反応のことです。水素を使い終えた大きな星が、次に進む段階です。" data-en="Helium burning" data-aja="ヘリウム燃焼">
             <dt>ヘリウム燃焼<span class="ja">（へりうむねんしょう）</span><span class="en">Helium burning</span></dt>
@@ -1876,6 +1941,10 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           <div class="term" id="変光星" data-s="変光星 へんこうせい variable star 明るさが、時間とともに変わる星のことです。vyかにまよは、外側が脈打つように変化することなどが関係して、約6.5〜9.6等のあいだで明るさが変わると考えられています。" data-en="Variable star" data-aja="変光星">
             <dt>変光星<span class="ja">（へんこうせい）</span><span class="en">Variable star</span></dt>
             <dd>明るさが、時間とともに変わる星のことです。VYかにまよは、外側が脈打つように変化することなどが関係して、約6.5〜9.6等のあいだで明るさが変わると考えられています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="vycma.html">VYかにまよ</a><a class="src-chip" href="uyscuti.html">UY Scuti</a></span></dd>
+          </div>
+          <div class="term" id="ボイジャー探査機" data-s="ぼいじゃー探査機 ぼいじゃーたんさき voyager 1977年に打ち上げられた、nasaの探査機です。木星や土星のそばを通りながら観測しました。土星の北極の六角形は、1980年代にぼいじゃーが見つけました。" data-en="Voyager" data-aja="ボイジャー探査機">
+            <dt>ボイジャー探査機<span class="ja">（ぼいじゃーたんさき）</span><span class="en">Voyager</span></dt>
+            <dd>1977年に打ち上げられた、NASAの探査機です。木星や土星のそばを通りながら観測しました。土星の北極の六角形は、1980年代にボイジャーが見つけました。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
           <div class="term" id="ホット・ジュピター" data-s="ほっと・じゅぴたー ほっとじゅぴたー hot jupiter 木星のような巨大ながす惑星なのに、主星のすぐ近くを回っているため、とても高温になっている惑星のことです。hd 189733 b は、主星までの距離が約470万km。水星と太陽の距離(約5,790万km)よりずっと近いんです。" data-en="Hot Jupiter" data-aja="ホット・ジュピター">
             <dt>ホット・ジュピター<span class="en">Hot Jupiter</span></dt>
@@ -1895,13 +1964,17 @@ dl.terms .term:last-child > dd { border-bottom: none; }
             <dt>見かけの等級<span class="ja">（みかけのとうきゅう）</span><span class="en">Apparent magnitude</span></dt>
             <dd>地球から見たときの、天体の明るさを表す数字です。<strong>数字が小さいほど明るく</strong>見えます。TON 618 は約15.9等で、とても遠いので、暗い天体として観測されます。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="ton618.html">TON 618</a><a class="src-chip" href="vycma.html">VYかにまよ</a><a class="src-chip" href="uyscuti.html">UY Scuti</a><a class="src-chip" href="wr102.html">WR 102</a><a class="src-chip" href="etacarinae.html">イータカリーナ</a><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="arcturus.html">アークトゥルス</a></span></dd>
           </div>
+          <div class="term" id="ミマス" data-s="みます みます mimas 土星の衛星のひとつで、直径約400 kmの小さな衛星です。公転周期は約22.6時間。かっしーにの間隙の粒子との2:1の軌道共鳴が、隙間をつくった原因と考えられています。" data-en="Mimas" data-aja="ミマス">
+            <dt>ミマス<span class="ja">（みます）</span><span class="en">Mimas</span></dt>
+            <dd>土星の衛星のひとつで、直径約400 kmの小さな衛星です。公転周期は約22.6時間。<a class="xref" href="#カッシーニの間隙">カッシーニの間隙</a>の粒子との2:1の<a class="xref" href="#軌道共鳴">軌道共鳴</a>が、隙間をつくった原因と考えられています。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
+          </div>
           <div class="term" id="MIRI" data-s="miri(みり) みりー miri (mid-infrared instrument) jwstの、中間赤外線かめらです。toi-1452 b では、波長15μmでの二次食の観測が中心になります。" data-en="MIRI (Mid-Infrared Instrument)" data-aja="ミリ">
             <dt>MIRI（ミリ）<span class="en">MIRI (Mid-Infrared Instrument)</span></dt>
             <dd><a class="xref" href="#ジェームズ・ウェッブ宇宙望遠鏡">JWST</a>の、中間赤外線カメラです。TOI-1452 b では、波長15μmでの<a class="xref" href="#二次食">二次食</a>の観測が中心になります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="toi1452b.html">TOI-1452 b</a></span></dd>
           </div>
           <div class="term" id="メタン" data-s="めたん めたん methane 炭素1つと水素4つでできた、いちばん単純な炭化水素です。天然がすの主成分でもあります。冥王星やまけまけのような、とても寒い場所では、凍って氷になっています(約−182°cより冷たいと凍ります)。" data-en="Methane" data-aja="メタン">
             <dt>メタン<span class="ja">（めたん）</span><span class="en">Methane</span></dt>
-            <dd>炭素1つと水素4つでできた、いちばん単純な<a class="xref" href="#炭化水素">炭化水素</a>です。天然ガスの主成分でもあります。冥王星やまけまけのような、とても寒い場所では、凍って氷になっています（約−182℃より冷たいと凍ります）。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="makemake.html">まけまけ</a></span></dd>
+            <dd>炭素1つと水素4つでできた、いちばん単純な<a class="xref" href="#炭化水素">炭化水素</a>です。天然ガスの主成分でもあります。冥王星やまけまけのような、とても寒い場所では、凍って氷になっています（約−182℃より冷たいと凍ります）。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="makemake.html">まけまけ</a><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
 </dl>
       </div>
@@ -1933,6 +2006,10 @@ dl.terms .term:last-child > dd { border-bottom: none; }
           <div class="term" id="惑星候補" data-s="惑星候補 わくせいこうほ planet candidate 惑星らしい信号が見つかったものの、まだ「本物の惑星」とは確認されていない天体です。あとの観測で、本物と確認されることもあれば、見かけの信号だった(偽陽性)と分かることもあります。" data-en="Planet candidate" data-aja="惑星候補">
             <dt>惑星候補<span class="ja">（わくせいこうほ）</span><span class="en">Planet candidate</span></dt>
             <dd>惑星らしい信号が見つかったものの、まだ「本物の惑星」とは確認されていない天体です。あとの観測で、本物と確認されることもあれば、見かけの信号だった（<a class="xref" href="#偽陽性">偽陽性</a>）と分かることもあります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="tauceti_e.html">タウ・セチ e</a><a class="src-chip" href="alphacentauri.html">アルファ・ケンタウリ</a></span></dd>
+          </div>
+          <div class="term" id="惑星の環" data-s="惑星の環 わくせいのわ planetary ring 惑星のまわりを回る、氷や岩石、塵などの粒子の集まりです。平らな帯のように見えます。土星の環がいちばん有名ですが、木星、天王星、海王星にもあります。" data-en="Planetary ring" data-aja="惑星の環">
+            <dt>惑星の環<span class="ja">（わくせいのわ）</span><span class="en">Planetary ring</span></dt>
+            <dd>惑星のまわりを回る、氷や岩石、塵などの粒子の集まりです。平らな帯のように見えます。土星の環がいちばん有名ですが、木星、天王星、海王星にもあります。<span class="src-list"><span class="src-label">出てくる記事：</span><a class="src-chip" href="dosei.html">土星</a></span></dd>
           </div>
 </dl>
         </div>
