@@ -956,11 +956,13 @@ img {
 <div class="container">
   <aside class="left-column area-chara">
     <div class="chara-wrapper">
-      <img src="1_files/a_mayu1225.webp" 
-           alt="にーとの輝星" 
-           class="chara-img" 
-           id="chara-img"
-           onerror="this.src='https://placehold.co/300x380/070720/ff7ad9?text=neet_kilala.png'" decoding="async">
+      <a href="kilala_at2225.html" id="chara-link" aria-label="Kilala A* ＆ AT-2225 のプロフィールを見る" style="display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;">
+        <img src="1_files/a_mayu1225.webp" 
+             alt="にーとの輝星" 
+             class="chara-img" 
+             id="chara-img"
+             onerror="this.src='https://placehold.co/300x380/070720/ff7ad9?text=neet_kilala.png'" decoding="async">
+      </a>
     </div>
   </aside>
 
@@ -1481,6 +1483,37 @@ document.addEventListener("dragstart", (e) => {
     el.addEventListener("pointerdown", on);
     ["pointerup", "pointercancel", "pointerleave", "contextmenu"].forEach((t) => el.addEventListener(t, off));
   });
+})();
+</script>
+<script>
+(() => {
+  const link = document.getElementById("chara-link");
+  const img = document.getElementById("chara-img");
+  if (!link || !img) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pending = false;
+  link.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (reduce) return;
+    e.preventDefault();
+    if (pending) return;
+    pending = true;
+    img.classList.remove("is-pop");
+    void img.offsetWidth;
+    img.classList.add("is-pop");
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      const c = new A(), o = c.createOscillator(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(320, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(850, c.currentTime + 0.12);
+      g.gain.setValueAtTime(0.25, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.18);
+      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.18);
+    } catch (err) {}
+    setTimeout(() => { window.location.href = link.getAttribute("href"); }, 400);
+  });
+  window.addEventListener("pageshow", () => { pending = false; img.classList.remove("is-pop"); });
 })();
 </script>
 </body>
