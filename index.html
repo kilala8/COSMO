@@ -1432,6 +1432,31 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .intro-fuyo, .fuyo-ch, .fuyo-txt, .fuyo-emoji { animation: none !important; }
 }
+
+@keyframes softEdgeGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(255,255,255,.42)) drop-shadow(0 0 18px rgba(255,0,170,.52)) drop-shadow(0 0 32px rgba(255,0,170,.28)); }
+  33%      { filter: drop-shadow(0 0 6px rgba(255,255,255,.50)) drop-shadow(0 0 20px rgba(5,189,250,.55)) drop-shadow(0 0 34px rgba(5,189,250,.30)); }
+  66%      { filter: drop-shadow(0 0 5px rgba(255,255,255,.42)) drop-shadow(0 0 19px rgba(162,0,255,.58)) drop-shadow(0 0 32px rgba(162,0,255,.30)); }
+}
+.dosei-img,
+.side-icon:not(.advent-icon) .side-icon-img {
+  animation: softEdgeGlow 6s ease-in-out infinite;
+}
+.side-icon:nth-child(2) .side-icon-img { animation-delay: -2s; }
+.side-icon:nth-child(4) .side-icon-img { animation-delay: -4s; }
+.dosei-img.is-pop {
+  animation: title-boyon 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), softEdgeGlow 6s ease-in-out infinite;
+}
+.side-icon:not(.advent-icon) .side-icon-img.is-pop {
+  animation: sideBoyon 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), softEdgeGlow 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dosei-img,
+  .side-icon:not(.advent-icon) .side-icon-img {
+    animation: none;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,.42)) drop-shadow(0 0 18px rgba(255,0,170,.52)) drop-shadow(0 0 32px rgba(255,0,170,.28));
+  }
+}
 </style>
 </head>
 
