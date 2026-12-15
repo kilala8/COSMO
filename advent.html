@@ -636,10 +636,10 @@ h1 {
 .big-frame {
   --tl-gap: 3px;
   --pink-w: 3px; 
-  border: 1px solid #bfff5e;
+  border: 1px solid #a200ff;
   box-shadow:
-    0 0 4px #bfff5e,
-    inset 0 0 14px #bfff5e14;
+    0 0 4px #a200ff,
+    inset 0 0 14px #a200ff14;
 }
 
 .big-frame::before,
@@ -719,7 +719,7 @@ h1 {
       transparent 1px calc(1px + var(--bl-gap)),
       #ff00aa calc(1px + var(--bl-gap)) calc(1px + var(--bl-gap) + var(--bl-pink)),
       transparent calc(1px + var(--bl-gap) + var(--bl-pink)) calc(1px + 2 * var(--bl-gap) + var(--bl-pink)),
-      #bfff5e calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
+      #a200ff calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
     bottom / 100% var(--bl-h) no-repeat;
   background-origin: border-box;
   background-clip: border-box;
@@ -738,22 +738,36 @@ h1 {
 
 .advent-lead { margin: 0 0 6px; color: var(--yellow); line-height: 1.8; text-shadow: 0 0 10px #ff6f0066; }
 .advent-sub { margin: 0 0 26px; color: #d8c8ff; font-size: .85rem; letter-spacing: .06em; }
-.advent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px; margin: 0 auto 34px; }
+.advent-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin: 0 auto 34px; }
+.door-ph { aspect-ratio: 1; visibility: hidden; pointer-events: none; }
+.dow-head { text-align: center; font-weight: bold; font-size: .95rem; color: #fff; text-shadow: 0 0 8px currentColor; padding-bottom: 2px; }
+.dow-head.is-sun { color: #ff7ac8; } .dow-head.is-sat { color: #5fd8ff; }
 .door { --c: #05bdfa; position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 6px; border: 2px solid var(--c); border-radius: 16px; background: rgba(18,10,40,.55); color: #fff; font: inherit; cursor: pointer; text-shadow: 0 0 10px var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 18%, transparent); transition: transform .25s cubic-bezier(.175,.885,.32,1.275), box-shadow .25s ease, background .25s ease, color .25s ease; -webkit-tap-highlight-color: transparent; }
 .door:nth-child(5n+1){--c:#05bdfa}.door:nth-child(5n+2){--c:#bfff5e}.door:nth-child(5n+3){--c:#a200ff}.door:nth-child(5n+4){--c:#ff6f00}.door:nth-child(5n+5){--c:#ff00aa}
 .door-num { font-size: 2rem; font-weight: bold; line-height: 1; }
+.door-dow { display: none; position: absolute; left: 9px; top: 7px; font-size: .78rem; font-weight: bold; line-height: 1; letter-spacing: .02em; opacity: .9; text-shadow: 0 0 6px currentColor; }
+.door-dow.is-sat { color: #5fd8ff; }
+.door-dow.is-sun { color: #ff7ac8; }
+.door.is-xmas { border-width: 3px; }
+.door.is-xmas .door-num { font-size: 3rem; text-shadow: 0 0 12px var(--c), 0 0 26px var(--c); }
+.door.is-xmas .door-dow { font-size: 1rem; left: 12px; top: 10px; }
+.door.is-xmas .door-tag { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-size: .8rem; font-weight: bold; letter-spacing: .08em; color: var(--c); text-shadow: 0 0 8px var(--c); }
+.door.is-xmas::before, .door.is-xmas::after { content: "✦"; position: absolute; color: var(--c); text-shadow: 0 0 8px var(--c); animation: xmasTwinkle 1.8s ease-in-out infinite; }
+.door.is-xmas::before { top: 8px; right: 12px; font-size: 1.1rem; }
+.door.is-xmas::after { bottom: 8px; right: 30px; font-size: .8rem; animation-delay: -.9s; }
+.door.is-eve { --c: #bfff5e; }
+.door.is-xday { --c: #ff00aa; }
+@keyframes xmasTwinkle { 0%,100% { opacity: .25; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
+.door.is-xmas:not(.is-locked) { animation: doorPulse 2.2s ease-in-out infinite alternate; }
 .door-mark { position: absolute; right: 8px; bottom: 6px; font-size: .95rem; text-shadow: 0 0 8px var(--c); }
 .door:hover:not(.is-locked), .door:focus-visible:not(.is-locked) { transform: translateY(-4px) scale(1.05); background: var(--c); color: #070720; text-shadow: none; box-shadow: 0 0 18px var(--c), 0 0 34px var(--c); outline: none; }
 .door.is-locked { opacity: .42; filter: saturate(.6); cursor: not-allowed; }
 .door.is-open { background: color-mix(in srgb, var(--c) 22%, rgba(18,10,40,.6)); }
 .door.is-today { animation: doorPulse 2.2s ease-in-out infinite alternate; }
-.door.is-big { grid-column: 1 / -1; aspect-ratio: auto; min-height: 96px; --c: #ff00aa; }
-.door.is-big .door-num { font-size: 2.4rem; }
 @media (min-width: 701px) {
-  .advent-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); container-type: inline-size; }
-  .door.is-tall { grid-row: span 2; aspect-ratio: auto; }
-  .door.is-wide, .door.is-big { grid-column: 3 / -1; aspect-ratio: auto; min-height: 104px; min-height: calc((100cqw - 84px) / 7); }
-  .door.is-wide .door-num, .door.is-big .door-num { font-size: 2.4rem; }
+  .advent-grid { container-type: inline-size; }
+}
+.door.is-xmas { grid-row: span 2; aspect-ratio: auto; min-height: 0; }
 }
 .door.is-shake { animation: doorShake .4s ease; }
 .door.is-pop { animation: fluffy-bounce .45s cubic-bezier(.175,.885,.32,1.275); }
@@ -811,7 +825,7 @@ h1 {
   .wave-ch, .mq-rb, .advent-toast { animation: none; }
   .sp { animation: none; opacity: .55; }
 }
-@media (max-width: 700px) { .advent-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; } .door-num { font-size: 1.7rem; } }
+@media (max-width: 700px) { .advent-grid { gap: 5px; } .door { padding: 2px; border-radius: 10px; } .door-num { font-size: 1.15rem; } .dow-head { font-size: .75rem; } .door.is-xmas { border-width: 2px; } .door.is-xmas .door-tag { display: none; } .door.is-xmas::before { right: 6px; top: 6px; font-size: .8rem; } .door.is-xmas::after { display: none; } .door.is-xmas .door-num { font-size: 1.7rem; margin-top: 0; } .door.is-xmas .door-tag { font-size: .62rem; letter-spacing: 0; white-space: nowrap; }  }
 
 .advent-logo { padding: 40px 0; }
 .saturn-frame { position: relative; width: min(560px, 86%); margin: 0 auto; }
@@ -1093,6 +1107,8 @@ const DOORS = [
   const COLORS = ["#05bdfa", "#bfff5e", "#a200ff", "#ff6f00", "#ff00aa"];
   const KEY = "hoshigatari_advent_open_" + ADVENT_YEAR;
 
+  const DOW = ["日","月","火","水","木","金","土"];
+  const dowOf = (n) => new Date(ADVENT_YEAR, 11, n).getDay();
   const q = new URLSearchParams(location.search);
   function todayNo() {
     if (q.get("test") === "all") return 99;
@@ -1117,8 +1133,8 @@ const DOORS = [
   function openDoor(n, btn) {
     const d = DOORS[n - 1];
     const c = COLORS[(n - 1) % 5];
-    card.style.setProperty("--c", n === 25 ? "#ff00aa" : c);
-    elDate.textContent = "12/" + n;
+    card.style.setProperty("--c", n === 25 ? "#ff00aa" : n === 24 ? "#bfff5e" : c);
+    elDate.textContent = "12/" + n + "（" + DOW[dowOf(n)] + "）" + (n === 24 ? " クリスマス・イブ" : n === 25 ? " クリスマス" : "");
     elTitle.textContent = d.title || ("12/" + n + "の扉");
     elText.textContent = d.text || "";
     if (d.img) { elImg.src = d.img; elImg.alt = d.title || ""; elImg.hidden = false; } else { elImg.removeAttribute("src"); elImg.hidden = true; }
@@ -1142,19 +1158,27 @@ const DOORS = [
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
+  DOW.forEach((w, k) => {
+    const h = document.createElement("div");
+    h.className = "dow-head" + (k === 0 ? " is-sun" : k === 6 ? " is-sat" : "");
+    h.setAttribute("aria-hidden", "true");
+    h.textContent = w;
+    grid.appendChild(h);
+  });
   DOORS.forEach((d, i) => {
     const n = i + 1;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "door";
-    if (n === 25) btn.classList.add("is-big");
-    if (n === 22 || n === 23) btn.classList.add("is-tall");
-    if (n === 24) btn.classList.add("is-wide");
+    if (n === 24 || n === 25) btn.classList.add("is-xmas");
+    if (n === 24) btn.classList.add("is-eve");
+    if (n === 25) btn.classList.add("is-xday");
+    if (n === 1) btn.style.gridColumnStart = String(dowOf(1) + 1);
     const locked = n > today;
     if (locked) btn.classList.add("is-locked");
     if (n === today) btn.classList.add("is-today");
     if (!locked && opened.includes(n)) btn.classList.add("is-open");
-    btn.setAttribute("aria-label", "12月" + n + "日の扉" + (locked ? "（まだ開きません）" : ""));
+    btn.setAttribute("aria-label", "12月" + n + "日" + DOW[dowOf(n)] + "曜日の扉" + (locked ? "（まだ開きません）" : ""));
     const num = document.createElement("span");
     num.className = "door-num";
     num.textContent = n;
@@ -1162,7 +1186,19 @@ const DOORS = [
     mark.className = "door-mark";
     mark.setAttribute("aria-hidden", "true");
     mark.textContent = locked ? "🔒" : (opened.includes(n) ? "✦" : "");
-    btn.append(num, mark);
+    const dw = dowOf(n);
+    const dow = document.createElement("span");
+    dow.className = "door-dow" + (dw === 6 ? " is-sat" : dw === 0 ? " is-sun" : "");
+    dow.setAttribute("aria-hidden", "true");
+    dow.textContent = DOW[dw];
+    btn.append(num, dow, mark);
+    if (n === 24 || n === 25) {
+      const tag = document.createElement("span");
+      tag.className = "door-tag";
+      tag.setAttribute("aria-hidden", "true");
+      tag.textContent = n === 24 ? "🎄 XMAS EVE" : "🎁 MERRY XMAS";
+      btn.append(tag);
+    }
     btn.addEventListener("click", () => {
       if (locked) {
         say("🔒 12/" + n + " になったら開くよ。" + (today > 0 && today < 99 ? "あと" + (n - today) + "日！" : ""));
@@ -1175,6 +1211,13 @@ const DOORS = [
     });
     grid.appendChild(btn);
   });
+  // 24・25 が縦2マスぶんの高さを持てるよう、最終週の下に見えない空きマスを敷く
+  for (let k = 0; k < 6; k++) {
+    const ph = document.createElement("div");
+    ph.className = "door-ph";
+    ph.setAttribute("aria-hidden", "true");
+    grid.appendChild(ph);
+  }
 
   if (today > 0 && today <= 25) say("今日は12/" + today + "の扉が開いてるよ✨");
 
