@@ -916,11 +916,11 @@ img {
 @keyframes frameRainbowHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
 .big-frame::after,
 .outer-container::after {
-  animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite;
+  animation: none;
 }
 @media (hover: none), (pointer: coarse) {
   .big-frame::after,
-  .outer-container::after { animation: frameRainbowHue 12s steps(60, end) var(--sync-12, 0s) infinite !important; opacity: .9; }
+  .outer-container::after { animation: none !important; opacity: .9; }
 }
 @media (prefers-reduced-motion: reduce) {
   .big-frame::after,
